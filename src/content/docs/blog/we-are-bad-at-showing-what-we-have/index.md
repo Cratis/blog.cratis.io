@@ -63,7 +63,7 @@ Draw an event model in [Cratis Studio](https://cratis.studio) or write it as Scr
 The Cratis AI corpus installs the same skills and rules into six coding harnesses, guards and hooks keep agents inside the rules, the `cratis` CLI and the Chronicle MCP server let an agent diagnose a running system, and Cratis Direct (🧪, access opens in stages) runs governed work through stories, journeys and gates. Every piece reads the same event-sourced facts.
 ## Chronicle: the event store kernel
 
-[Chronicle](https://www.cratis.io/chronicle/) 19.249.0 is the released state, and main is effectively the same. The kernel is a Microsoft Orleans silo on .NET 11, shipped as a chiseled, self-contained container image for linux-x64 and linux-arm64. Everything in this section is ✅ unless it says otherwise.
+[Chronicle](https://www.cratis.io/chronicle/) is released, and main is effectively the same. The kernel is a Microsoft Orleans silo on .NET 11, shipped as a chiseled, self-contained container image for linux-x64 and linux-arm64. Everything in this section is ✅ unless it says otherwise.
 
 ### Events and the store model
 
@@ -246,7 +246,7 @@ The thing people miss most about Chronicle's [projections](https://www.cratis.io
 
 ## Branching and rehearsals
 
-This shipped in Chronicle 19.239.0, and it's the feature we most want people to know about. Everything here is ✅.
+This has shipped, and it's the feature we most want people to know about. Everything here is ✅.
 
 - **Rehearsals.** A named stage inside your production deployment, with its own data. It sees production live, and nothing it does changes production. Names are case-insensitive, start with a letter, run to 32 characters, and `Production` and `Main` are reserved.
 - **Branches.** A runtime copy of production or of a rehearsal, with a kind (like `Simulation`) and an identifier your application chooses. It records the tail of the log as its fork point. A branch of a branch isn't allowed.
@@ -295,12 +295,12 @@ The [Workbench](https://www.cratis.io/chronicle/workbench/) ships in the dev and
 
 Chronicle's [clients](https://www.cratis.io/chronicle-clients/) all talk to the same kernel over the same gRPC contracts, so a projection declared in Kotlin is the same server-side definition as one declared in C#. They aren't equally mature, though, and we'd rather show you where each one stands than let you find out.
 
-- ✅ **.NET** (`Cratis.Chronicle` 19.249.0 on NuGet), with packages for ASP.NET Core, Aspire, testing, xUnit integration, the embedded Workbench and code analysis.
-- ✅ **TypeScript** (`@cratis/chronicle` 6.86.0 on npm).
-- ✅ **Kotlin and Java** (`io.cratis:chronicle` 7.19.0 on Maven Central), with a Spring Boot starter and a testing artifact.
-- ✅ **Elixir** (`cratis_chronicle` 5.6.0 on Hex).
-- 🧪 **Go** (`github.com/cratis/chronicle.go` v0.33.0, pre-1.0).
-- 🧪 **Python.** There's a v1.0.0 baseline release on GitHub, but it isn't on PyPI, so you install from source. Main has moved well past the tag.
+- ✅ **.NET** (`Cratis.Chronicle` on NuGet), with packages for ASP.NET Core, Aspire, testing, xUnit integration, the embedded Workbench and code analysis.
+- ✅ **TypeScript** (`@cratis/chronicle` on npm).
+- ✅ **Kotlin and Java** (`io.cratis:chronicle` on Maven Central), with a Spring Boot starter and a testing artifact.
+- ✅ **Elixir** (`cratis_chronicle` on Hex).
+- 🧪 **Go** (`github.com/cratis/chronicle.go`, pre-1.0).
+- 🧪 **Python.** There's a baseline release on GitHub, but it isn't on PyPI, so you install from source. Main has moved well past that tag.
 
 | Capability | .NET | TypeScript | Kotlin/Java | Elixir | Go | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -316,7 +316,7 @@ Chronicle's [clients](https://www.cratis.io/chronicle-clients/) all talk to the 
 | Graph projections | ✅ | ✅ | ✅ | ✅ | 🧪 (no graph read API) | ✗ |
 | Read models: get, watch, snapshots | ✅ | ✅ | ✅ | ✅ | 🧪 | ✅ get, 🚧 watch and snapshots |
 | Constraints | ✅ (with analyzers) | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Decision reads (DCB) | ✅ | ✗ | ✗ | ✅ | 🧪 (needs 19.244.0+) | ✗ |
+| Decision reads (DCB) | ✅ | ✗ | ✗ | ✅ | 🧪 (needs a recent kernel) | ✗ |
 | PII, compliance, encryption | ✅ | ✅ | ✅ | ✅ | ✅ | ✗ |
 | Jobs | ✅ | ✅ | ✅ | ✅ | ✅ | ✗ |
 | Rehearsals and branches | ✅ | ✅ | ✅ | ✅ | ✅ | 🚧 |
@@ -342,7 +342,7 @@ What the integration packages give you:
 
 ## Arc: the application framework
 
-[Arc](https://www.cratis.io/arc/) is where commands, queries and the HTTP contract live. The .NET version is the reference, at 25.64.0 on NuGet and npm, and everything in this section is ✅ unless it says otherwise.
+[Arc](https://www.cratis.io/arc/) is where commands, queries and the HTTP contract live. The .NET implementation is the reference, on NuGet and npm, and everything in this section is ✅ unless it says otherwise.
 
 ### Commands
 
@@ -466,14 +466,14 @@ What the integration packages give you:
 
 Every port publishes its own evidence-linked parity table, and they all implement the same HTTP contract and emit the same TypeScript proxies. That means the React side doesn't care which backend it talks to.
 
-- ✅ **[Arc for TypeScript](https://www.cratis.io/arc/backend/typescript/getting-started/)** (npm 1.10.0). `@command()` commands with `@field`, or `defineCommand` with Zod; the validate route, `provide()`, execution scopes; validators, severity and shared rules; authorization, JWT bearer, EasyAuth, signed forwarded identity v1, v2 and v3, on-behalf forwarding and `/.cratis/me`; introspection and OpenAPI 3.1; Express 5, Fastify 5, Hono 4 and a standalone Node host. It doesn't claim identical behaviour to .NET everywhere.
+- ✅ **[Arc for TypeScript](https://www.cratis.io/arc/backend/typescript/getting-started/)** (on npm). `@command()` commands with `@field`, or `defineCommand` with Zod; the validate route, `provide()`, execution scopes; validators, severity and shared rules; authorization, JWT bearer, EasyAuth, signed forwarded identity v1, v2 and v3, on-behalf forwarding and `/.cratis/me`; introspection and OpenAPI 3.1; Express 5, Fastify 5, Hono 4 and a standalone Node host. It doesn't claim identical behaviour to .NET everywhere.
   - 🧪 Marked Bounded: artifact discovery, command operations, read models by key, model-bound queries, observable queries, tenancy and rehearsals, the proxy generator, the ESLint plugin, MongoDB and Drizzle (with PostgreSQL NOTIFY observation), testing scenarios, telemetry and `@cratis/platform`. The Chronicle package is published but described as experimental.
-- ✅ **[Arc for Kotlin and Java](https://www.cratis.io/arc/backend/kotlin/)** (Maven Central 7.20.0). Model-bound commands and queries through KSP and a Gradle plugin, a Spring Boot starter, coroutines and Java async, multi-returns, live queries, `QUERY`, Spring Data `Pageable`, validation, authorization, tenancy, availability, Spring Data JPA and MongoDB, Chronicle integration, OpenAPI 3.1, observability, testing, KSP diagnostics, binary-compatibility baselines and TypeScript proxies.
+- ✅ **[Arc for Kotlin and Java](https://www.cratis.io/arc/backend/kotlin/)** (on Maven Central). Model-bound commands and queries through KSP and a Gradle plugin, a Spring Boot starter, coroutines and Java async, multi-returns, live queries, `QUERY`, Spring Data `Pageable`, validation, authorization, tenancy, availability, Spring Data JPA and MongoDB, Chronicle integration, OpenAPI 3.1, observability, testing, KSP diagnostics, binary-compatibility baselines and TypeScript proxies.
   - 🧪 Signed forwarded identity (off by default) and rehearsals are Partial.
-  - 🚧 Scheduling an event in the same append as a command's events is on main, after 7.20.0.
-- 🧪 **Arc for Go** (v0.9.0, pre-1.0). Pipelines, model-bound commands and queries, filters, scopes, severity, live queries with hub, guards and change streams, availability, the `arc-vet` analyzer, UI-language vectors, chi, echo and gin recipes, JWT, CORS and CSRF, and an OpenTelemetry recipe. Partial: rehearsals, command operations, aggregates, `arc-gen` (TypeScript proxies, OpenAPI and Screenplay export) and the Chronicle and MongoDB modules, which have no published version yet.
-- ✅ **Arc for Elixir** (Hex 2.9.0). Commands, queries, validation, concepts, authorization, tenancy, localization, Phoenix and Plug hosting, LiveView, React proxies, the event-model explorer, availability (without the grant-all switch or MCP filter), rehearsals and ARCE analyzers. 🧪 MongoDB support exists but isn't on Hex.
-- 🧪 **Arc for Python** (v1.8.0, install from git, not on PyPI). Commands, queries, live queries, validation, concepts, DI, tenancy, authorization, introspection, proxies, rehearsals, availability, MongoDB, Chronicle, an event-model explorer and testing. No OpenAPI, MCP, command operations, own telemetry, or live queries over Chronicle read models yet.
+  - 🚧 Scheduling an event in the same append as a command's events is on main, not yet released.
+- 🧪 **Arc for Go** (pre-1.0). Pipelines, model-bound commands and queries, filters, scopes, severity, live queries with hub, guards and change streams, availability, the `arc-vet` analyzer, UI-language vectors, chi, echo and gin recipes, JWT, CORS and CSRF, and an OpenTelemetry recipe. Partial: rehearsals, command operations, aggregates, `arc-gen` (TypeScript proxies, OpenAPI and Screenplay export) and the Chronicle and MongoDB modules, which have no published version yet.
+- ✅ **Arc for Elixir** (on Hex). Commands, queries, validation, concepts, authorization, tenancy, localization, Phoenix and Plug hosting, LiveView, React proxies, the event-model explorer, availability (without the grant-all switch or MCP filter), rehearsals and ARCE analyzers. 🧪 MongoDB support exists but isn't on Hex.
+- 🧪 **Arc for Python** (install from git, not on PyPI). Commands, queries, live queries, validation, concepts, DI, tenancy, authorization, introspection, proxies, rehearsals, availability, MongoDB, Chronicle, an event-model explorer and testing. No OpenAPI, MCP, command operations, own telemetry, or live queries over Chronicle read models yet.
 
 | Capability | C# | TypeScript | Kotlin/Java | Go | Elixir | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -502,11 +502,11 @@ Every port publishes its own evidence-linked parity table, and they all implemen
 
 ## Fundamentals, Specifications and Architecture
 
-- ✅ **[Fundamentals](https://www.cratis.io/fundamentals/) for .NET** (7.38.0). `ConceptAs<T>` value types that serialize as primitives across JSON, BSON, EF, OpenAPI and proxies; convention-based dependency injection; type discovery with a compile-time source generator; `Result`, `Option` and `Catch`; generated values (strategies, patterns, secrets and tokens, SHA-256, test helpers); Point, LineString and Polygon; serialization for derived types, complex-key dictionaries and `DateOnly`/`TimeOnly`; strongly typed metrics and traces through Roslyn source generators; shared OpenTelemetry defaults; library guidance.
+- ✅ **[Fundamentals](https://www.cratis.io/fundamentals/) for .NET** . `ConceptAs<T>` value types that serialize as primitives across JSON, BSON, EF, OpenAPI and proxies; convention-based dependency injection; type discovery with a compile-time source generator; `Result`, `Option` and `Catch`; generated values (strategies, patterns, secrets and tokens, SHA-256, test helpers); Point, LineString and Polygon; serialization for derived types, complex-key dictionaries and `DateOnly`/`TimeOnly`; strongly typed metrics and traces through Roslyn source generators; shared OpenTelemetry defaults; library guidance.
 - ✅ **Fundamentals for TypeScript.** `ConceptAs`, `Guid`, `DateOnly`, `TimeOnly`, `TimeSpan`, property-path proxies, `ValueMap`, a JSON serializer, `@field`, derived types and geospatial, plus `@cratis/eslint-config` presets.
-- ✅ **Fundamentals for Go** (v0.3.3). .NET-wire scalars and correlation context, with enum and dictionary-key compatibility corpora. 🧪 Typed concepts, naming policies and dependency injection with constructor planning are Partial, and 🚧 constructor-plan preflight docs are on main.
-- ✅ **Fundamentals for Kotlin and Java** (0.9.0). `ConceptAs<T>`, `CorrelationId`, generated values, `Result`/`Catch`, derived types, naming policies and Jackson modules. 🧪 Its docs aren't on cratis.io yet and are being reworked.
-- ✅ **[Specifications](https://www.cratis.io/specifications/)** (5.3.0). Given/When/Then for xUnit, xUnit v3, NUnit, NUnit 5 and TUnit, and a native runner on Microsoft.Testing.Platform with a console tree, Markdown, JSON and GitHub-summary reports and phase timings. Guides for running fast (sharding, filtering), structuring specifications and integration specifications, bundled analyzers and a 5.0 upgrade guide.
+- ✅ **Fundamentals for Go** (.NET-wire scalars and correlation context, with enum and dictionary-key compatibility corpora. 🧪 Typed concepts, naming policies and dependency injection with constructor planning are Partial, and 🚧 constructor-plan preflight docs are on main.
+- ✅ **Fundamentals for Kotlin and Java**. `ConceptAs<T>`, `CorrelationId`, generated values, `Result`/`Catch`, derived types, naming policies and Jackson modules. 🧪 Its docs aren't on cratis.io yet and are being reworked.
+- ✅ **[Specifications](https://www.cratis.io/specifications/)**. Given/When/Then for xUnit, xUnit v3, NUnit, NUnit 5 and TUnit, and a native runner on Microsoft.Testing.Platform with a console tree, Markdown, JSON and GitHub-summary reports and phase timings. Guides for running fast (sharding, filtering), structuring specifications and integration specifications, bundled analyzers and a 5.0 upgrade guide.
   - 🧪 Shared resources with isolated leases are experimental.
   - 🚧 .NET 11 support is on main.
 - ✅ **Architecture rules.** `Cratis.Architecture.CodeAnalysis` has 26 rules: exception naming, no built-in exception types, no regions, `LoggerMessage` logging, no `IServiceProvider` injection, no `async void`, no blocking on async, no test types in production, namespace and folder alignment, no `Async` postfix, Fundamentals traces and metrics, and more.
@@ -518,9 +518,9 @@ Arc's generated proxies are where the frontend starts, and everything in this se
 
 ### Components: React UI that knows Arc
 
-`@cratis/components` 4.85.4 is on npm, together with its renderer adapters, conformance kit, migrator and ESLint plugin. Everything here is ✅.
+`@cratis/components` is on npm, together with its renderer adapters, conformance kit, migrator and ESLint plugin. Everything here is ✅.
 
-- ✅ **Its own markup.** Version 4 replaced the PrimeReact-backed v3 API with DOM, styling parts and public types that Components owns. React Aria handles focus, collections, dates and overlays underneath, and there's no PrimeReact peer. The 3.x line stays in maintenance for security-critical fixes, with no end date set.
+- ✅ **Its own markup.** The current API replaced the PrimeReact-backed one with DOM, styling parts and public types that Components owns. React Aria handles focus, collections, dates and overlays underneath, and there's no PrimeReact peer. The previous line stays in maintenance for security-critical fixes, with no end date set.
 - ✅ **A setup-only root.** The root exports only `CratisComponentsProvider` and its configuration helpers, and every component family is a subpath import, so bundles stay small. Capability profiles (Foundation, Advanced React, Spatial) group the subpaths by what they pull in. Only `Canvas` and `PivotViewer` import `pixi.js`.
 - ✅ **Tokens, styles and theme as separate CSS.** Semantic `--cratis-*` variables, structure without a reset or Preflight, and a theme with dark mode and forced colours. You map your design system onto the tokens instead of fighting the CSS.
 - ✅ **Localization and formatting.** A message catalogue, `LanguageSelector`, an `ArcComponentsProvider` that follows Arc's locale, and shared value formatting for displays.
@@ -532,11 +532,11 @@ You choose the skin, and the behaviour stays the same:
 | Built-in | Semantic native HTML with React Aria, no adapter needed |
 | `@cratis/components.mui` | MUI 9 |
 | `@cratis/components.primereact` | PrimeReact 11, plus paginator and dialog |
-| `@cratis/components.primereact10` | PrimeReact 10.9.9 and later, plus paginator |
+| `@cratis/components.primereact10` | PrimeReact 10, plus paginator |
 | `@cratis/components.designsystemet` | Designsystemet, the Norwegian public-sector design system |
 
 - ✅ **Nine stable slots.** An adapter reskins button, icon button, text input, text area, checkbox, radio, switch, progress and surface. Dialogs, dropdowns, date pickers, tables, focus and keyboard behaviour stay in the core, so they work the same whichever skin is on.
-- ✅ **A contract for adapter authors.** Renderer ABI v1 manifests version the contract, each adapter release peers on exactly its own Components version, and the dev-only `@cratis/components.conformance` kit proves behaviour, parts, state, SSR and accessibility. Eight architecture decision records explain where the boundaries are and why.
+- ✅ **A contract for adapter authors.** Renderer ABI manifests version the contract, each adapter release peers on exactly its own Components release, and the dev-only `@cratis/components.conformance` kit proves behaviour, parts, state, SSR and accessibility. Eight architecture decision records explain where the boundaries are and why.
 
 ### Components: forms and data from Arc
 
@@ -559,12 +559,12 @@ You choose the skin, and the behaviour stays the same:
 ### Components: tooling
 
 - ✅ **`@cratis/eslint-plugin-components`.** Rules such as `no-root-barrel-import`, `no-hooks-in-view-model`, `onbeforeexecute-must-return`, `no-react-in-kernel` and `no-inert-button`, with opt-in rules against literal colours and inline CSS variables.
-- ✅ **`@cratis/components.migrator`.** A codemod from v3 to v4 for subpath imports, Button props and event callbacks, run with npx or dlx.
+- ✅ **`@cratis/components.migrator`.** A codemod from the previous API to the current one for subpath imports, Button props and event callbacks, run with npx or dlx.
 - ✅ **Storybook for every renderer** and a step-by-step tutorial.
 
 ### Scene: a UI model that isn't tied to React
 
-Scene 6.7.0 is on npm and NuGet. It belongs to the model-first layer alongside Screenplay, which we still call experimental, so everything here is 🧪 for now.
+Scene is on npm and NuGet. It belongs to the model-first layer alongside Screenplay, which we still call experimental, so everything here is 🧪 for now.
 
 - 🧪 **A records-only UI model.** `Cratis.Scene.Model` and `@cratis/scene.model` describe screens, layouts, templates, forms, contribution points, profiles, themes and packages without any React, DOM or CSS vocabulary.
 - 🧪 **One engine in C# and TypeScript.** `Cratis.Scene.Engine` and `@cratis/scene.engine` resolve packages and component names, order dependencies, evaluate layouts and size classes, aggregate contributions and check theme compatibility.
@@ -595,7 +595,7 @@ Scene 6.7.0 is on npm and NuGet. It belongs to the model-first layer alongside S
 
 ### AuthProxy: identity at the edge, by configuration
 
-AuthProxy 3.0.1 is the `cratis/authproxy` image on Docker Hub. You configure it through the `Cratis:AuthProxy` section or environment variables, and write no code. Everything here is ✅.
+AuthProxy is the `cratis/authproxy` image on Docker Hub. You configure it through the `Cratis:AuthProxy` section or environment variables, and write no code. Everything here is ✅.
 
 - ✅ **Sign-in.** OIDC with Entra ID, Google, GitHub, Apple or a custom provider behind a provider-selection page, sign-in with an e-mailed code, and OAuth 2.0 and JWT bearer for machines.
 - ✅ **Bearer hardening.** Opt-in DPoP on bearer routes with a Redis replay store, and token exchange, off by default.
@@ -613,7 +613,7 @@ AuthProxy 3.0.1 is the `cratis/authproxy` image on Docker Hub. You configure it 
 
 ### Identity: an OAuth 2.1 authorization server
 
-Identity 1.11.0 has a released `cratis/identity` image, and its Contracts and AccessControl packages are on NuGet. The `Cratis.Identity` module package isn't published, though, and the project itself says it publishes nothing until its specifications are locked. That makes it 🧪 here: you can run it, but we're not presenting it as a finished product yet.
+Identity has a released `cratis/identity` image, and its Contracts and AccessControl packages are on NuGet. The `Cratis.Identity` module package isn't published, though, and the project itself says it publishes nothing until its specifications are locked. That makes it 🧪 here: you can run it, but we're not presenting it as a finished product yet.
 
 - 🧪 **Built on OpenIddict 7.** Identity owns policy (accounts, clients, resources and consent), and OpenIddict owns the protocol.
 - 🧪 **Strict flows.** Authorization code with mandatory PKCE S256, and no implicit, password or client-credentials grants. Native loopback clients follow RFC 8252: `127.0.0.1` and `[::1]` on ephemeral ports, and `localhost` is refused.
@@ -638,7 +638,7 @@ Identity 1.11.0 has a released `cratis/identity` image, and its Contracts and Ac
 
 ### Ante: invitations and onboarding
 
-Ante 3.0.1 is the lobby people pass through when they're invited or sign up. `Cratis.Ante.Contracts` is ✅ on NuGet. The service is 🧪: its image goes to GitHub's container registry rather than Docker Hub, and there's no Helm chart, only a reference Kubernetes manifest.
+Ante is the lobby people pass through when they're invited or sign up. `Cratis.Ante.Contracts` is ✅ on NuGet. The service is 🧪: its image goes to GitHub's container registry rather than Docker Hub, and there's no Helm chart, only a reference Kubernetes manifest.
 
 - 🧪 **Three journeys in one SPA.** Join a tenant, create a tenant from an invitation, or register yourself.
 - 🧪 **Invitation tokens.** RS256, with a per-deployment issuer and audience, the host's invitation id as `jti`, and seven days' expiry by default.
@@ -650,7 +650,7 @@ Ante 3.0.1 is the lobby people pass through when they're invited or sign up. `Cr
 
 ### Showrunner: the parts every product needs
 
-Showrunner 4.2.0 is on NuGet, with React packages on npm and its operator images on Docker Hub. Most parts are libraries that run in your app's own Arc and Chronicle process (the Stage Manager operator and the watchdog CronJob are the exceptions, they run in Kubernetes), and the parts talk to each other through Chronicle's outbox and inbox. Everything here is ✅.
+Showrunner is on NuGet, with React packages on npm and its operator images on Docker Hub. Most parts are libraries that run in your app's own Arc and Chronicle process (the Stage Manager operator and the watchdog CronJob are the exceptions, they run in Kubernetes), and the parts talk to each other through Chronicle's outbox and inbox. Everything here is ✅.
 
 | Part | What it does |
 | --- | --- |
@@ -699,7 +699,7 @@ Showrunner 4.2.0 is on NuGet, with React packages on npm and its operator images
 
 ### Lens: switch context from the browser
 
-Lens 1.6.0 is a browser extension for development hosts. Its publishing workflow is documented, but we haven't verified the store listing, so it's 🧪.
+Lens is a browser extension for development hosts. Its publishing workflow is documented, but we haven't verified the store listing, so it's 🧪.
 
 - 🧪 **Context switching.** Pick a user and tenant in the popup. The choice is kept per browser profile and reloads the app's tabs.
 - 🧪 **A command and query catalogue.** Lens loads `/.cratis/commands` and `/.cratis/queries` into a namespace tree, so you can execute them with parameters and read the results.
@@ -710,7 +710,7 @@ Lens 1.6.0 is a browser extension for development hosts. Its publishing workflow
 
 ### Prologue: from a legacy system to an event model
 
-Prologue 3.3.1 is on Docker Hub as extractor, interpreter and receiver images, with `Cratis.Prologue.Contracts` on NuGet. Everything here is ✅.
+Prologue is on Docker Hub as extractor, interpreter and receiver images, with `Cratis.Prologue.Contracts` on NuGet. Everything here is ✅.
 
 - ✅ **Capture metadata, never rows.** The extractor reads SQL Server CDC (enabled automatically), PostgreSQL logical replication, an HTTP reverse proxy and an OTLP proxy, and records metadata, never row values. Query strings, identifiers and allowlisted telemetry values are part of that metadata.
 - ✅ **An interpreter** that proposes an event model by heuristics, optionally refined by an LLM through the providers you configure, and writes it as an extraction result and a Screenplay `.play` file.
@@ -719,11 +719,11 @@ Prologue 3.3.1 is on Docker Hub as extractor, interpreter and receiver images, w
 
 ### Tools around the platform
 
-- 🧪 **Narrator.** A VS Code explorer for Chronicle: stores, namespaces, event types, read models, observers, projections, paged events and schemas, across several contexts from `~/.cratis/config.json`. It's tagged v3.0.3, but its manifest still says 0.1.0 and we haven't verified the marketplace listing.
+- 🧪 **Narrator.** A VS Code explorer for Chronicle: stores, namespaces, event types, read models, observers, projections, paged events and schemas, across several contexts from `~/.cratis/config.json`. It's tagged, but its manifest still carries an early placeholder version and we haven't verified the marketplace listing.
 - ✅ **Grip.** Builder images, the `Cratis.Grip.Contract` package and build kits for Axon, C# and Node.
 - ✅ **Prompter.** Our documentation assistant on Discord. Hybrid BM25 and pgvector retrieval with a similarity cutoff, answers with citations through `/ask`, and `/issue` to file an issue once you agree.
-- 🧪 **Montage** (v0.1.2, Docker image). From a prompt to a plan, a voice-over, timing, a package and an MP4, rendered by a deterministic Canvas2D engine, with an editor built on Arc and Chronicle.
-- 🧪 **Cast** (v0.2.2, `@cratis/create-cast` on npm). A `cast.yaml` becomes an event-sourced profile site with a printable CV, a verified badge, `/cast.json`, `/resume.json` and `/llms.txt`.
+- 🧪 **Montage** (Docker image). From a prompt to a plan, a voice-over, timing, a package and an MP4, rendered by a deterministic Canvas2D engine, with an editor built on Arc and Chronicle.
+- 🧪 **Cast** (`@cratis/create-cast` on npm). A `cast.yaml` becomes an event-sourced profile site with a printable CV, a verified badge, `/cast.json`, `/resume.json` and `/llms.txt`.
 
 
 ## Modelling: Screenplay, Stage, Cratis Studio and generation
@@ -981,7 +981,7 @@ The [Cratis AI corpus](https://www.cratis.io/ai/) is a free, MIT-licensed set of
 - 🧪 **MCP servers on demand.** The corpus declares Screenplay, CodeScene and Playwright servers and starts each one only when you select a profile that needs it.
 - 🧪 **Evaluations.** Compiled examples for the skills that must build in Release, cases for when a skill should and shouldn't be picked, held-out scenarios, and install conformance fixtures that `cratis ai test --install-only` runs in CI. Nothing there runs a model on its own.
 - 🧪 **Native plugins.** For one developer with one tool, the corpus also installs as a plugin in Claude Code, Codex, Copilot, Cursor and Pi. The Pi package (`pi install -l npm:@cratis/pi`) reads `.cratis/ai.json`, contributes the matching skills, rules, MCP bridge and guard hooks, and steps aside when a managed install is present. [Trust and distribution](https://www.cratis.io/ai/trust-and-distribution/) explains when to pick which.
-- 🧪 **[AI.Distribution](https://github.com/Cratis/AI.Distribution).** An older, installable set of 29 skills in plugin marketplace form. Its 0.x releases are unsupported evaluations.
+- 🧪 **[AI.Distribution](https://github.com/Cratis/AI.Distribution).** An older, installable set of 29 skills in plugin marketplace form. Its releases are unsupported evaluations.
 - ✅ **`Cratis.AI`** on NuGet. The backend AI services that Cratis Direct runs on: providers (Anthropic, OpenAI and ChatGPT subscriptions, Azure OpenAI, OpenAI-compatible endpoints, Z.AI and GitHub Copilot with device sign-in), pools, tiers, concurrency, conversations, agents, worker scheduling and usage, with capacity tracked per subscription. An egress reverse proxy ships beside it as `Cratis.AI.ReverseProxy`.
 
 ### Cratis Direct
@@ -1048,9 +1048,9 @@ Going through everything for this post meant finding the gaps too. Here they are
 - **Not everything is open.** Cratis Direct runs our own engineering, and for everyone else access opens in stages. A few things exist only as source in private repositories, and we left them out of this post on purpose. Until we release something, it isn't part of what we have.
 - **The model-first layer is experimental.** Screenplay compiles and checks a model, but accepted syntax isn't a promise that it runs. Stage calls itself a sandbox, not a production runtime. The Axon renderer is an early experiment that doesn't render screens, agents, external systems, caller identity or audiences yet. The Stage extension SDKs for Kotlin, TypeScript and Go are documented but not on their registries, and Screenplay's TypeScript compiler isn't on npm.
 - **The clients aren't equal.** .NET leads, and the others have real gaps in keyed appends, decision reads and model-bound projections. Go is still before 1.0, and Python's newest work is on main rather than in a release. Each client has a page that says exactly what's missing, linked in the clients section.
-- **Not everything is on the usual registry.** Arc for Python installs from git. MongoDB support for Arc on Elixir isn't on Hex. Arc for Go's Chronicle and MongoDB integrations have no published versions. The RxJava 3 package for Arc is documented but not on Maven Central. Chronicle MCP ships as GitHub releases. Arc's TypeScript package for Chronicle is marked experimental, and only Arc for .NET serves MCP.
+- **Not everything is on the usual registry.** Arc for Python installs from git. MongoDB support for Arc on Elixir isn't on Hex. Arc for Go's Chronicle and MongoDB integrations have no published versions. The RxJava package for Arc is documented but not on Maven Central. Chronicle MCP ships as GitHub releases. Arc's TypeScript package for Chronicle is marked experimental, and only Arc for .NET serves MCP.
 - **Operations gaps.** There's no Helm chart, only a Kubernetes reference manifest. Retention and legal hold are planned, not built. Webhooks are signed with Ed25519, and HMAC signing isn't there yet. Hosted federation is documented while its design is still open, and ordered observation lanes aren't shipped. You can save a projection from the Workbench or the kernel's API, but not from MCP or the CLI. Pivot in the Workbench is experimental. Typed Polygon reads in Arc's MongoDB support are documented as failing today.
-- **The AI side is young.** The corpus is a preview. AI.Distribution's 0.x releases are unsupported. The Pi plugin serves one harness and doesn't delegate to sub-agents. The Cratis Direct runner can advertise Codex and OpenCode, but no provider uses them yet.
+- **The AI side is young.** The corpus is a preview. AI.Distribution's releases are unsupported. The Pi plugin serves one harness and doesn't delegate to sub-agents. The Cratis Direct runner can advertise Codex and OpenCode, but no provider uses them yet.
 - **Our docs drift.** Some READMEs trail their releases. The CLI docs mention `cratis direct` subcommands the CLI doesn't have, some older links point to Cratis Direct pages on cratis.io that don't exist because those docs live at docs.cratis.direct, and Fundamentals for Kotlin isn't on cratis.io yet. The CLI carries its own copy of the Screenplay MCP server, so it can trail the newest Screenplay release.
 
 ## What comes next
