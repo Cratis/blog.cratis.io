@@ -732,7 +732,7 @@ This is the newest part of the platform, and we want to be straight about it. Th
 
 ### One event model flows through everything
 
-You can draw an event model on a board in [Cratis Studio](https://cratis.studio) or write it as `.play` text, and either way it's a Screenplay model. Studio boards export, import and sync to Git as `.play` files. The Screenplay compiler checks the whole application and produces one canonical Executable Semantic Model. Stage runs that model as a sandbox against a real in-memory Chronicle kernel, with an HTTP API, Scalar, default screens and your specifications, and its renderer turns the same model into Arc commands and queries, Chronicle events, projections and reactors, and a React frontend. It also works in the other direction. Generators read an existing Arc, Marten and Wolverine, or Vogen codebase and propose a model, and Chronicle MCP can check a running store against the model. The compiler, CLI, editors, Stage sandbox and Cratis renderer are ✅ released. The Java renderer for Axon is 🧪 experimental, and the whole chain is still early.
+You can draw an event model on a board in [Cratis Studio](https://cratis.studio) or write it as `.play` text, and either way it's a Screenplay model. Studio boards export, import and sync to Git as `.play` files. The Screenplay compiler checks the whole application and produces one canonical Executable Semantic Model. Stage runs that model as a sandbox against a real in-memory Chronicle kernel, with an HTTP API, Scalar, default screens and your specifications, and its renderer turns the same model into Arc commands and queries, Chronicle events, projections and reactors, and a React frontend. It also works in the other direction. Generators read an existing Arc or Vogen codebase and propose a model, and Chronicle MCP can check a running store against the model. The compiler, CLI, editors, Stage sandbox and Cratis renderer are ✅ released. The Java renderer for Axon is 🧪 experimental, and the whole chain is still early.
 
 ### Screenplay: structure, types and values
 
@@ -830,7 +830,6 @@ You can draw an event model on a board in [Cratis Studio](https://cratis.studio)
 - ✅ **A .NET adapter toolkit.** Roslyn compilation, symbol and type-shape APIs for adapter authors, a contract with stable source identity, fixed snapshots, strict placement, atomic admission and a disposition per fact, and a guide with a checklist for building your own source adapter.
 - ✅ **Vogen adapter.** Vogen value objects become concepts, primitives and named validation rules.
 - ✅ **The Arc adapter** (`Cratis.Arc.Screenplay`), owned by Arc and covered in the Arc section, recovers a model from an Arc codebase.
-- ✅ **Screenplay.CritterStack.** Generates compiler-checked `.play` candidates from Marten and Wolverine code (event stores, documents, aggregates, projections, queries, HTTP and message handlers, sagas, tenancy, event wire configuration and Vogen) without running the application or connecting to PostgreSQL. It's an independent compatibility project and isn't affiliated with the Marten or Wolverine projects.
 - 🚧 **Finer-grained facts** (artifacts, members, type uses, bindings and roles) and derivation lineage across fixed snapshots are on main only.
 
 ### Stage: run a model as a sandbox
@@ -953,7 +952,7 @@ The Samples repository has 16 samples. They're all ✅ in the sense that they're
 - ✅ **Operations Diagnosis.** Finding problems with the CLI and the Workbench.
 - ✅ **An ASP.NET Core quickstart.**
 - ✅ **Coffee counter.** Open a running application's event model on a board.
-- ✅ **Community kitchen.** Generate a starting model from Marten and Wolverine source.
+- ✅ **Community kitchen.** Generate a starting model from existing source code.
 - ✅ **Model-First Library.** Compile one modelled workflow and run its accepted and rejected examples with Screenplay and Stage.
 - ✅ **Generated Values Shop.** Server-owned identifiers declared once, rendered, written by hand and pinned.
 - ✅ **Library.** Lending and members applications under one composition.
