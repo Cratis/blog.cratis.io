@@ -13,9 +13,17 @@ tags:
 
 Let's face it: we are bad at showing what we have.
 
-We spend our days building. Something lands, the docs get a page, maybe a blog post goes deep on one mechanism, and we move on to the next thing. What we almost never do is step back and show the whole surface, and even less how the pieces work together. So when someone asks what Cratis actually covers, they see a fraction of it. That's on us, not on them.
+I can happily spend an entire blog post explaining how copy-on-write read models work in Chronicle. What I should probably have told you first is that you can walk through a payment flow in your production application, with live production data, and switch off settlement just for that rehearsal.
 
-This post is the step back. It's long on purpose. First we show how the parts fit together, because that's where most of the value is. Then comes the full checklist, area by area.
+We do this a lot. We build something, write the docs, maybe go into great detail about how we built it, and move on to the next thing. Somewhere along the way we forget to show you what you can actually do with it. And we're particularly bad at showing what becomes possible when you put the pieces together.
+
+So if you think Cratis is an event store, we probably haven't explained ourselves very well.
+
+What we're working on goes all the way back to sitting down with the people who know a business and figuring out how it works. How much of what we agree on there can we carry into the software? Can we run the model? Generate code from it? Check what the running system actually did? And when we want to change it, how do we decide what an AI agent can do on its own and where we'd like a person involved?
+
+We've built quite a bit around those questions.
+
+This post is long on purpose. I'll start by showing you how the pieces work together. Then comes the full checklist, area by area, including the things we haven't finished and the gaps we know about.
 
 - ✅ means it's released and you can use it today.
 - 🧪 means you can try it, but it's a preview: experimental, bounded, early, or not on the usual package registry yet.
@@ -25,14 +33,16 @@ Where a page on [cratis.io](https://www.cratis.io) covers an item, the item link
 
 ## Four ways in
 
-Cratis isn't one product, and you don't have to adopt all of it. There are four entry points, and each one works on its own:
+You don't have to adopt all of Cratis. Where you start depends on what you're trying to do.
 
-- **Studio and the modelling tools.** Discover how a business works, draw and evolve the event model, and turn it into implementation. Studio can describe a system built on another stack too.
-- **The open-source stack.** Chronicle, Arc, Components, Specifications and the identity and application infrastructure around them. Arc works without Chronicle, and Chronicle without Arc.
-- **Cratis Direct.** Governs the agentic development lifecycle: work intake, policy, human decisions, implementation, verification and delivery. It has value without Chronicle or Studio.
-- **Operations and product infrastructure.** The Workbench, the CLI, observability, sign-in, onboarding and Showrunner.
+- **Cratis Studio and the modelling tools.** Sit down together, draw how the business works and evolve the event model as you learn more. You can model a system built on another stack, too. The path from that model to running code is in preview.
+- **The open-source stack.** Build the application with Chronicle, Arc, Components, Specifications and the infrastructure around them. If you want Arc without Chronicle, that's fine. The other way around works too.
+- **Cratis Direct.** Decide which work agents can take on, what they need to verify and when they have to stop and ask a person. We run our own engineering on Cratis Direct. It's in preview, with access opening in stages, and you don't need Chronicle or Studio to use it.
+- **Operations and product infrastructure.** Inspect what's happening in a running system with the Workbench and the CLI. Give people a way to sign in, invite others and get started. Showrunner covers things like licensing, seats and entitlements.
 
-These aren't equally mature, and nothing here means one of them gives you all of the others. The status marks below say which is which. If you think Cratis is an event store, we haven't explained ourselves well.
+These are different ways into Cratis, not four things you have to buy or deploy together. They're also at different stages of maturity. That's what the status marks are for.
+
+Now, about that payment rehearsal.
 
 ## How it all fits together
 
