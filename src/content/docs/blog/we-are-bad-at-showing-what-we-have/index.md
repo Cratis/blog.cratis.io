@@ -23,6 +23,17 @@ This post is the step back. It's long on purpose. First we show how the parts fi
 
 Where a page on [cratis.io](https://www.cratis.io) covers an item, the item links there.
 
+## Four ways in
+
+Cratis isn't one product, and you don't have to adopt all of it. There are four entry points, and each one works on its own:
+
+- **Studio and the modelling tools.** Discover how a business works, draw and evolve the event model, and turn it into implementation. Studio can describe a system built on another stack too.
+- **The open-source stack.** Chronicle, Arc, Components, Specifications and the identity and application infrastructure around them. Arc works without Chronicle, and Chronicle without Arc.
+- **Cratis Direct.** Governs the agentic development lifecycle: work intake, policy, human decisions, implementation, verification and delivery. It has value without Chronicle or Studio.
+- **Operations and product infrastructure.** The Workbench, the CLI, observability, sign-in, onboarding and Showrunner.
+
+These aren't equally mature, and nothing here means one of them gives you all of the others. The status marks below say which is which. If you think Cratis is an event store, we haven't explained ourselves well.
+
 ## How it all fits together
 
 ### A rehearsal runs through every layer
@@ -392,7 +403,7 @@ What the integration packages give you:
 - ✅ **Development principals, users and tenants.** Simulate users and roles with local headers on a loopback-only dev host, and feed `/.cratis/users` and `/.cratis/tenants` to dev tooling.
 - ✅ **Tenant resolution.** Fixed, header, query, claim or your own strategy, with storage deciding where data goes.
 - ✅ **Personal access tokens.** A resource-local PAT module with a trusted store, recovery authority, policy and a refusal suite every adapter must pass. **PAT audit with Chronicle** records audit events and an owner listing, and is explicitly audit-only.
-- ✅ **Secure defaults.** Arc 23 changed forwarded-header trust and discovery access by default, with an upgrade guide. Introspection endpoints have a production access policy.
+- ✅ **Secure defaults.** Forwarded-header trust and discovery access are locked down by default, and there's an upgrade guide for older applications. Introspection endpoints have a production access policy.
 - ✅ **Connection resolution contract.** A language-neutral REST contract for resolving per-tenant storage connections for Arc and Chronicle, with an Azure package.
 
 ### Availability
@@ -412,7 +423,7 @@ What the integration packages give you:
 
 - ✅ **[Arc MCP](https://www.cratis.io/arc/backend/csharp/mcp/).** Your existing commands and queries become Model Context Protocol tools that keep validation, authorization and tenancy. There's a quick start with a personal access token.
 - ✅ **Opt-in exposure.** Choose what becomes a tool, with read and write scopes and a startup tool catalog.
-- ✅ **Gated by default since Arc 23.** MCP is served only to verified callers, authorized through verified callers, PATs or forwarded identity.
+- ✅ **Gated by default.** MCP is served only to verified callers, authorized through verified callers, PATs or forwarded identity.
 - ✅ **An audit log** of which agent called which tool, for whom, and with what outcome.
 - ✅ **A capability manifest** (`screenplay-capability-manifest/1`): a versioned allowlist of the operations agents may reach.
 - ✅ **The advanced bits.** Curated tool sources, tool authorizers, session authority, an Origin allowlist, client connection guides, MCP Inspector and troubleshooting.
@@ -442,7 +453,7 @@ What the integration packages give you:
 - ✅ **Occurrence commands with receipts.** A redelivery reuses the recorded outcome.
 - ✅ **Causation recording** that keeps `[PII]` and `[NotAudited]` values out.
 - ✅ **Compliance subjects and PII release.** Choose whose key encrypts the events, and release values on supported queries.
-- ✅ **Read protection, on by default since Arc 23.** Command reads are guarded so a decision on stale state is refused. Off, Measure and On modes, a Measure report for adoption, certified validators and protected key accessors.
+- ✅ **Read protection, on by default.** Command reads are guarded so a decision on stale state is refused. Off, Measure and On modes, a Measure report for adoption, certified validators and protected key accessors.
 - ✅ **Read models injected by key** from Chronicle, EF Core or MongoDB, with failures surfaced as validation, authorization or configuration errors.
 - ✅ **Aggregate roots**, for deciding from one entity's history.
 - ✅ **Reactors that return commands**, so follow-up work is validated and authorized through Arc.
