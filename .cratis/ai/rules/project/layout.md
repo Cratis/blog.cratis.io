@@ -16,4 +16,5 @@ applyTo: "**/*"
 - `src/components/Footer.astro` — renders the author signature block below each post.
 - `src/styles/cratis.css` — the Cratis brand theme, adapted from the documentation site, plus the editorial layout (hero, cards, byline, tag pills); keep the brand pieces visually in sync.
 - `public/CNAME` — the `blog.cratis.io` custom domain; must ship in the build output.
+- `scripts/check-series.mjs` — CI check of series posts (navigation, part references, anchors, language tabs, advisory domain values); `--self-test` proves it detects each rule.
 - `.github/workflows/pages.yml` — builds on pushes and pull requests; deploys to GitHub Pages from `main` only.
