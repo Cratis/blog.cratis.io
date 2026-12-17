@@ -31,6 +31,8 @@ Chronicle takes the third approach and puts the translation in the server. The [
 
 An event type is identified by a stable id, and a new shape is a new generation of that id. The migration class bridges one pair of generations: `Upcast` says how the old shape becomes the new one, and `Downcast` says how the new one becomes the old one again.
 
+A generated generation holds only what the migration produces. The generation an event was appended as is stored as written, and the others are derived from it. Take the split in this example, which divides a name on spaces: for "Mary Ann Smith" the upcast keeps "Mary" and "Ann" and drops "Smith". The original is still stored, but a consumer reading the derived generation sees the lossy version. Write migrations that keep every part a consumer needs.
+
 <Tabs syncKey="language">
 <TabItem label="C#">
 
@@ -229,8 +231,6 @@ The consequence is that two versions of your software can share one store. A ser
 When you register a new generation, Chronicle starts a background job that produces it for events already stored. You don't start it and the application doesn't wait for it. The job covers the default namespace's event log only. Other namespaces and other event sequences keep the generations their events were stored with, and migrations otherwise run when an event is appended. If you use a namespace per tenant, plan for that.
 
 Register a new generation only after every kernel silo runs the release that supports it. Workers still on an older release can overwrite content during the rollout.
-
-A generated generation holds only what the migration produces. The generation an event was appended as is stored as written, and the others are derived from it. Take the split above, which divides a name on spaces: for "Mary Ann Smith" the upcast keeps "Mary" and "Ann" and drops "Smith". The original is still stored, but a consumer reading the derived generation sees the lossy version. Write migrations that keep every part a consumer needs.
 
 ## The operations a migration can use
 
