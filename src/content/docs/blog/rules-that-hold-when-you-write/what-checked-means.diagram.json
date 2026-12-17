@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 3200, "height": 2400 },
+  "original": {
+    "commit": "44d741e1bf39719a89807a53845169256ca7b57e",
+    "blob": "7522d388b29fb4e344d3352a7c2eb8a0902c5f86"
+  },
+  "background": {
+    "filename": "what-checked-means.background.png",
+    "sha256": "6ae8fd829dd7bb5aeadb0373eb8ad71abc015ff0bd3dc7d6728e1f49e78ab01c"
+  },
+  "output": "what-checked-means.png",
+  "label": ".NET, JVM, TypeScript, Elixir",
+  "alt": {
+    "file": "index.mdx",
+    "oldSubstring": "a chip reading .NET, JVM, TypeScript.",
+    "newSubstring": "a chip reading .NET, JVM, TypeScript, Elixir."
+  },
+  "font": {
+    "path": "src/assets/fonts/Inter.ttf",
+    "blob": "047c92f6e2212473dc436020afed689527076d44",
+    "family": "Inter",
+    "weight": "Bold",
+    "dpi": 72,
+    "witnessSha256": "43bfab93d29034c6c8b3af6b6adca540dc79be78c742a5af92c4b866890af96e"
+  },
+  "measurementWindow": [1640, 1348, 1432, 199],
+  "sideSample": 1744,
+  "chipBounds": [1660, 1360, 1400, 180],
+  "oldGlyphBounds": [1849, 1409, 1030, 95],
+  "eraseBounds": [1848, 1408, 1032, 97],
+  "fill": [34, 42, 53, 255],
+  "foreground": [246, 248, 255, 255],
+  "fontSize": 105,
+  "labelBounds": [1682, 1399, 1355, 101],
+  "placement": [1682, 1399]
+}
