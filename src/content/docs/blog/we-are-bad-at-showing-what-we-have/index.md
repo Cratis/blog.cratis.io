@@ -75,7 +75,7 @@ Now, about that payment rehearsal.
 
 ✅ A large order needs a sign-off. Chronicle records the order and the [Choreography adapter](https://www.cratis.io/choreography/workflows/chronicle-journal-and-triggers/) starts a workflow. The wait survives a restart and keeps the definition it started with. On approval, the workflow runs the Arc release command, which can still refuse. With the Chronicle journal, you can inspect the order's facts and the workflow's transitions in the same place.
 
-✅ Studio and Screenplay can model the wait and script the supplier’s reply in a spec. 🧪 Stage can suspend the ability in the sandbox. ✅ Choreography can journal the call and retry safe or idempotent effects. An uncertain once-only call stops for a person to reconcile. The default in-memory ledger refuses once-only calls unless overridden. A new sandbox session won’t recover active waits, and generated workflows don’t render the outside call yet.
+✅ Studio and Screenplay can model the wait and script the supplier’s reply in a spec. 🧪 Stage can suspend the ability in the sandbox. ✅ In the sandbox, Choreography can journal the call and retry safe or idempotent effects. An uncertain once-only call stops for a person to reconcile. The sandbox’s default in-memory ledger refuses once-only calls unless overridden. A new sandbox session won’t recover active waits, and generated workflows don’t render the outside call yet.
 
 ### From a board to running code
 ![A diagram titled “From board to running code,” marked preview. Arrows branch from a Cratis Studio board’s Screenplay model to the Stage sandbox, which runs the model, and to Arc and Chronicle, for generating code for review. The bottom band reads “Same model. The sandbox is not a deployment.”](./board-to-running-code.png)
@@ -290,7 +290,7 @@ The [clients](https://www.cratis.io/chronicle-clients/) share gRPC contracts, no
 - 🧪 **JVM signed forwarding and rehearsals.** Partial; signed forwarding is off by default.
 - 🚧 **JVM scheduling in the command append.** Not there yet.
 - 🧪 **Go.** Pipelines, live queries, availability, `arc-vet` and `arctest`; operations, aggregates, rehearsals, `arc-gen`, Chronicle and MongoDB are partial.
-- ✅ **Elixir.** Phoenix, Plug, LiveView, React proxies, event-model explorer, availability, rehearsals and ARCE analyzers. 🧪 MongoDB isn't on Hex.
+- ✅ **Elixir.** Phoenix, Plug, LiveView, React proxies, event-model explorer, availability (no grant-all switch or MCP filter), rehearsals and ARCE analyzers. 🧪 MongoDB isn't on Hex.
 - 🧪 **Python.** ASGI commands, queries, proxies, live queries (not over Chronicle), rehearsals, availability, MongoDB, Chronicle, event-model explorer and tests; install from git.
 
 ### Arc in the browser
