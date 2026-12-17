@@ -209,7 +209,7 @@ end
 
 Chronicle [discovers the handler methods](https://www.cratis.io/chronicle/reactors/event-processing/) by their shape. The first parameter is an event type, and the method returns `void`, `Task`, `Task<T>` or one of the side-effect types that show up further down. In the .NET, Kotlin and Java clients the method name is yours.
 
-Chronicle resolves the other parameters. `EventContext` can sit in any position. A read model built by a projection or a reducer can be a parameter too, and Chronicle reads it directly instead of asking the service provider. Anything else comes from the service provider, which is how a mail sender or a payment client gets in. This dependency resolution is a .NET capability. Kotlin, Elixir and TypeScript handlers take the event and, optionally, its context.
+Chronicle resolves the other parameters. `EventContext` can sit in any position. A read model built by a projection or a reducer can be a parameter too, and Chronicle reads it directly instead of asking the service provider. Anything else comes from the service provider, which is how a mail sender or a payment client gets in. This dependency resolution is a .NET capability. Kotlin, Elixir and TypeScript handlers take the event and, optionally, its context, and a TypeScript handler can also take the reactor services and the delivery after it.
 
 A read model parameter raises a freshness question. A materialized read model catches up after the append, so the one your reactor receives may not include the event it's handling yet. Mark the read model `[Passive]` and Chronicle computes it from the events when the reactor runs, which suits read models keyed by the event source id. A passive read of a projection that joins other event sources or uses a custom key misses their events.
 
@@ -498,7 +498,7 @@ end
 
 The second is recovery after a failure. The partition paused, and recovery delivers the event again as an ordinary observation, so neither `[OnceOnly]` nor `[Replay]` applies. If the handler charged the card before it threw, the retry charges it again.
 
-For that case the .NET and Elixir clients have [delivery identity](https://www.cratis.io/chronicle/reactors/delivery-identity/). Declare a `ReactorDelivery` parameter, or in Elixir read `delivery_id` from the context, and Chronicle passes in a stable identity for this delivery of this event to this reactor. `delivery.Id` is built from six values Chronicle already has: the reactor id, the event store, the namespace, the event sequence, the partition and the event's sequence number. The same delivery gets the same id on a replay and on a partition recovery. Keep a receipt under that id, check it before the side effect and write it after:
+For that case the .NET, TypeScript and Elixir clients have [delivery identity](https://www.cratis.io/chronicle/reactors/delivery-identity/). Declare a `ReactorDelivery` parameter, in TypeScript take it as the fourth handler argument, or in Elixir read `delivery_id` from the context, and Chronicle passes in a stable identity for this delivery of this event to this reactor. `delivery.Id` is built from six values Chronicle already has: the reactor id, the event store, the namespace, the event sequence, the partition and the event's sequence number. The same delivery gets the same id on a replay and on a partition recovery. Keep a receipt under that id, check it before the side effect and write it after:
 
 <Tabs syncKey="language">
 <TabItem label="C#">
@@ -536,7 +536,44 @@ The Java client has no `ReactorDelivery` parameter.
 </TabItem>
 <TabItem label="TypeScript">
 
-The TypeScript client has no `ReactorDelivery` parameter.
+```typescript
+import { eventType, handles, reactor, EventContext, ReactorDelivery, ReactorServices } from '@cratis/chronicle';
+import { field } from '@cratis/fundamentals';
+
+@eventType()
+class CustomerWelcomed {
+    @field(String) readonly email: string;
+
+    constructor(email: string = '') {
+        this.email = email;
+    }
+}
+
+interface IWelcomeMail {
+    send(email: string): Promise<void>;
+}
+
+// Your durable storage, not Chronicle's: one receipt per completed delivery.
+interface IDeliveryReceipts {
+    hasCompleted(deliveryId: string): Promise<boolean>;
+    complete(deliveryId: string): Promise<void>;
+}
+
+@reactor('welcome-mailer')
+class WelcomeMailer {
+    constructor(private readonly mail: IWelcomeMail, private readonly receipts: IDeliveryReceipts) {}
+
+    @handles(CustomerWelcomed)
+    async sendWelcomeMail(event: CustomerWelcomed, _context: EventContext,
+        _services: ReactorServices, delivery: ReactorDelivery): Promise<void> {
+        if (await this.receipts.hasCompleted(delivery.id)) return;
+
+        await this.mail.send(event.email);
+        // A crash before this write can repeat the mail. This is not exactly-once delivery.
+        await this.receipts.complete(delivery.id);
+    }
+}
+```
 
 </TabItem>
 <TabItem label="Elixir">
@@ -587,9 +624,9 @@ Delivery stays at-least-once. The id identifies a delivery and makes no promise 
 
 The id is also a persisted key. Renaming a reactor type that has no stable id, moving the reactor to another event sequence or renaming a namespace changes the id and orphans every receipt already written. A reactor that keeps receipts should have a stable id through `[Reactor("...")]`.
 
-Only the .NET and Elixir clients have a delivery identity, so integrations called from the Kotlin, Java and TypeScript clients have to be idempotent on their own. TypeScript supports `@onceOnly()` and `@replay()` from `@cratis/chronicle` 6.9.0, and Elixir has the `once_only:` option and `handle_replay/2`. [Where the clients differ](https://www.cratis.io/chronicle/clients/where-the-clients-differ/) lists the rest.
+The Kotlin and Java clients have no delivery identity, so integrations called from them have to be idempotent on their own. TypeScript supports `@onceOnly()` and `@replay()` from `@cratis/chronicle` 6.9.0, and Elixir has the `once_only:` option and `handle_replay/2`. [Where the clients differ](https://www.cratis.io/chronicle/clients/where-the-clients-differ/) lists the rest.
 
-![A diagram titled One delivery, three arrivals. Three numbered cards run left to right, each headed delivery.Id A. 1, live: effect and receipt written, then it throws. 2, recovery: OnceOnly doesn't apply; receipt found, skipped. 3, replay: OnceOnly skips the handler. Below them, a card labeled your receipt store reads A recorded, with an arrow labeled write from the live card and an arrow labeled check first from the recovery card. Beside it, a chip reads .NET client. An amber note reads: effect done, receipt not written: the retry repeats it; close the gap with one transaction or an idempotency key. A band at the bottom reads: Id from reactor, event store, namespace, event sequence, partition, sequence number.](./one-delivery-three-arrivals.png)
+![A diagram titled One delivery, three arrivals. Three numbered cards run left to right, each headed delivery.Id A. 1, live: effect and receipt written, then it throws. 2, recovery: OnceOnly doesn't apply; receipt found, skipped. 3, replay: OnceOnly skips the handler. Below them, a card labeled your receipt store reads A recorded, with an arrow labeled write from the live card and an arrow labeled check first from the recovery card. Beside it, a chip reads .NET, TypeScript, Elixir. An amber note reads: effect done, receipt not written: the retry repeats it; close the gap with one transaction or an idempotency key. A band at the bottom reads: Id from reactor, event store, namespace, event sequence, partition, sequence number.](./one-delivery-three-arrivals.png)
 
 *The same id on every arrival. The receipt is yours to keep.*
 

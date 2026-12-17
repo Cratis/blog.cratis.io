@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "canvas": { "width": 3200, "height": 2400 },
+  "original": {
+    "commit": "44d741e1bf39719a89807a53845169256ca7b57e",
+    "blob": "de958176e72598b1e96eb14e22ba5b2fdec1c53b"
+  },
+  "background": {
+    "filename": "one-delivery-three-arrivals.background.png",
+    "sha256": "c68eca82e2aca660dd06939109a8229976e39667db85345ede6dd7336bcc1222"
+  },
+  "output": "one-delivery-three-arrivals.png",
+  "label": ".NET, TypeScript, Elixir",
+  "alt": {
+    "file": "index.mdx",
+    "oldSubstring": "a chip reads .NET client.",
+    "newSubstring": "a chip reads .NET, TypeScript, Elixir."
+  },
+  "font": {
+    "path": "src/assets/fonts/Inter.ttf",
+    "blob": "047c92f6e2212473dc436020afed689527076d44",
+    "family": "Inter",
+    "weight": "Bold",
+    "dpi": 72,
+    "witnessSha256": "43bfab93d29034c6c8b3af6b6adca540dc79be78c742a5af92c4b866890af96e"
+  },
+  "measurementWindow": [2170, 1268, 970, 324],
+  "sideSample": 2256,
+  "chipBounds": [2200, 1280, 920, 300],
+  "oldGlyphBounds": [2417, 1389, 493, 77],
+  "eraseBounds": [2416, 1388, 495, 79],
+  "fill": [34, 42, 53, 255],
+  "foreground": [246, 248, 255, 255],
+  "fontSize": 79,
+  "labelBounds": [2254, 1392, 812, 75],
+  "placement": [2254, 1392]
+}
