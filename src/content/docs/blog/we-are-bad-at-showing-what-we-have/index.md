@@ -1,7 +1,7 @@
 ---
 title: "We are bad at showing what we have"
 description: "How the pieces of Cratis work together, from Chronicle and Arc to identity, modelling, tooling and AI, with a checklist of what's shipped, in preview and in development."
-date: 2026-12-16
+date: 2026-12-17
 authors: einar
 excerpt: "We build a lot and show very little of it. Here are six ways the pieces work together, from rehearsing a payment in production to going from a board to running code, and an overview of what we have and what's still missing."
 tags:
