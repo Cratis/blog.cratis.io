@@ -26,6 +26,12 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Check series
+        if: github.event_name == 'pull_request'
+        run: |
+          node scripts/check-series.mjs --self-test
+          node scripts/check-series.mjs
+
       - name: Install dependencies
         run: npm ci
 
