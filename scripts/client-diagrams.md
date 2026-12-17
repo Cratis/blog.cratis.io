@@ -40,9 +40,11 @@ These are authoring commands, not site build hooks.
 To change a label, measure its natural single-line ink with the pinned renderer,
 then record a fixed font size, ink rectangle, and integer placement in its
 master. Keep at least 16 source pixels of padding from the chip interior and
-70% of the original glyph height. Center the result in the original chip;
-never resize the artwork, repaint its border, or expand the erase mask. If the
-label cannot fit, revisit the wording or design rather than forcing a fit.
+70% of the original glyph height. For these two chips, leave at least 40 px on
+each side so the labels do not crowd the border. Center the result in the
+original chip; never resize the artwork, repaint its border, or expand the
+erase mask. If the label cannot fit, revisit the wording or design rather than
+forcing a fit.
 
 ## Original recovery and calibration
 
@@ -67,14 +69,13 @@ source canvas. The Part 5 erase mask extends one row below the full-width,
 corner-free core. It is still inside the chip's actual interior on that row;
 checking the per-row edges preserves all corner and border pixels.
 
-| Diagram | Chip | Erase mask | Label rectangle | Inter Bold at 72 dpi |
-| --- | --- | --- | --- | --- |
-| One delivery, three arrivals | `[2200,1280,920,300]` | `[2416,1388,495,79]` | `[2221,1390,877,80]` | 85 pt |
-| What checked means | `[1660,1360,1400,180]` | `[1848,1408,1032,97]` | `[1682,1399,1355,101]` | 105 pt |
+| Diagram | Chip | Erase mask | Label rectangle | Inter Bold at 72 dpi | Interior padding (left / right) |
+| --- | --- | --- | --- | --- | --- |
+| One delivery, three arrivals | `[2200,1280,920,300]` | `[2416,1388,495,79]` | `[2254,1392,812,75]` | 79 pt | 50 / 50 px |
+| What checked means | `[1660,1360,1400,180]` | `[1848,1408,1032,97]` | `[1715,1402,1290,96]` | 100 pt | 51 / 51 px |
 
-The next sizes up measured 883 px and 1369 px wide, exceeding the respective
-880 px and 1360 px limits. The bundled-font witness at 80 pt measured 825 × 75
-visible pixels; without `fontfile`, the fallback raster was 1005 × 78.
+The bundled-font witness at 80 pt measured 825 × 75 visible pixels; without
+`fontfile`, the fallback raster was 1005 × 78.
 
 Authoritative calibration: `node:22`, Node 22.24.0 on Linux x64; Sharp 0.34.5,
 libvips 8.17.3, Pango 1.57.0, fontconfig 2.17.1, FreeType 2.14.1, HarfBuzz

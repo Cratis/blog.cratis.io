@@ -31,7 +31,7 @@
   "eraseBounds": [1848, 1408, 1032, 97],
   "fill": [34, 42, 53, 255],
   "foreground": [246, 248, 255, 255],
-  "fontSize": 105,
-  "labelBounds": [1682, 1399, 1355, 101],
-  "placement": [1682, 1399]
+  "fontSize": 100,
+  "labelBounds": [1715, 1402, 1290, 96],
+  "placement": [1715, 1402]
 }
