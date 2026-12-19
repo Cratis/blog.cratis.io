@@ -11,7 +11,8 @@
   "profiles": [
     "cratis/documentation",
     "cratis/application/chronicle-dotnet",
-    "cratis/engineering/typescript"
+    "cratis/engineering/typescript",
+    "cratis/direct"
   ],
   "languages": [
     "csharp",
