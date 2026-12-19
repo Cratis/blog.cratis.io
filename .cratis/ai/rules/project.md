@@ -1,3 +1,5 @@
+First, read the shared rules at `.cratis/ai/rules/general.md` from the repository root.
+
 # blog.cratis.io — project context
 
 This repository is the **Cratis blog**, published at <https://blog.cratis.io>. It is a standalone Astro + Starlight site using the `starlight-blog` plugin, deliberately separate from the documentation site (<https://www.cratis.io>, built from the `Cratis/Documentation` repository) while mirroring its visual identity.
