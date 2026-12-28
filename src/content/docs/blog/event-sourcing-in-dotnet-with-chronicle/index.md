@@ -3,7 +3,7 @@ title: "Event sourcing in .NET with Chronicle: from zero to first projection"
 seoTitle: "Event sourcing in .NET: your first Chronicle projection"
 description: "Event sourcing in .NET with Chronicle: scaffold a full-stack app from the official templates, model a library with Arc and see it live in React."
 date: 2026-08-28T18:00:00Z
-lastUpdated: 2026-10-07
+lastUpdated: 2026-12-28
 authors: cratis-team
 excerpt: Scaffold a full-stack Cratis application from the official .NET templates, model a small library with Arc commands and a Chronicle read model, and see it live in a React UI.
 tags:
@@ -12,7 +12,7 @@ tags:
   - event-sourcing
 ---
 
-Event sourcing has a reputation for heavy setup: a store, a bus, projections infrastructure, and a day of wiring before the first event lands. This post takes the shortest honest path instead: one Docker container, one scaffolded project, and enough C# and React to append events, project them into a read model, and see the result in a browser — backend and frontend, from one template.
+Event sourcing has a reputation for heavy setup: a store, a bus, projections infrastructure, and a day of wiring before the first event lands. This post takes the shortest honest path instead: one Compose file, one scaffolded project, and enough C# and React to append events, project them into a read model, and see the result in a browser — backend and frontend, from one template.
 
 If you are still deciding on an event store, [the .NET stack comparison](/choosing-an-event-sourcing-stack-for-dotnet/) explains the trade-offs. [The ecosystem tour](/the-cratis-ecosystem-at-a-glance/) places Chronicle, Arc, and Components in the wider stack.
 
@@ -25,10 +25,11 @@ The versions are pinned so you can reproduce the run exactly:
 | `@cratis/arc`, `@cratis/arc.react`, `@cratis/arc.vite` npm packages | 22.51.0 |
 | `@cratis/components` npm package | 4.26.1 |
 | Chronicle container | `cratis/chronicle:19.33.3-development`, digest `sha256:9eab36c7ff1aa77d9fa10cea778d7ca38541e91e7f4a56074354e4cb3a3d4015` (Chronicle Server 19.33.3.0) |
+| Aspire dashboard container | `mcr.microsoft.com/dotnet/aspire-dashboard:latest` — the template's moving tag, left unpinned because the post does not use the dashboard |
 | .NET SDK | 10.0.401 (`net10.0` target) |
 | Yarn | 4.18.1 |
 
-[Chronicle](https://www.cratis.io/chronicle/) and its bundled local Workbench are MIT-licensed, self-hosted software — what you run here is yours to run.
+[Chronicle](https://www.cratis.io/chronicle/) and its bundled local Workbench are available as MIT-licensed self-hosted software; authorized local use is separate from paid Cratis support, hosted coordination, or managed operational responsibility. That covers Chronicle and the Workbench only. The MongoDB server inside the development image and the Aspire dashboard come under their own licenses.
 
 ## What you will build
 
@@ -63,7 +64,14 @@ yarn add @cratis/arc@22.51.0 @cratis/arc.react@22.51.0 @cratis/arc.vite@22.51.0 
 
 `corepack use` records Yarn 4.18.1 in `package.json` and installs the frontend dependencies with it. That also covers an older Yarn 4 (4.5.3, for example), on which the template's own `yarn install` fails to install the frontend's TypeScript alias.
 
-The template ships a sample feature with two slices, a `docker-compose.yml` that starts a local Chronicle development container (MongoDB bundled), and a build that compiles clean — zero warnings under the Cratis analyzers — with the TypeScript proxies regenerated on every build. The compose file follows the moving `latest-development` tag, so point its `chronicle` service at the pinned image first — in `docker-compose.yml`, replace the `image:` line with:
+The template ships a sample feature with two slices, a `docker-compose.yml` for the local infrastructure, and a build that compiles clean — zero warnings under the Cratis analyzers — with the TypeScript proxies regenerated on every build. The compose file starts two containers:
+
+- `chronicle` — the Chronicle development image, with MongoDB bundled. It publishes port 35000 for Chronicle and 27017 for MongoDB, plus 11111 and 30000.
+- `aspire-dashboard` — the Aspire dashboard, for telemetry. It publishes ports 18888 and 4317.
+
+The ports are published on every network interface and the setup uses development credentials, so run it on a machine and network you trust.
+
+The `chronicle` service follows the moving `latest-development` tag, so point it at the pinned image first — in `docker-compose.yml`, replace its `image:` line with:
 
 ```yaml
     image: cratis/chronicle:19.33.3-development@sha256:9eab36c7ff1aa77d9fa10cea778d7ca38541e91e7f4a56074354e4cb3a3d4015
@@ -306,17 +314,17 @@ yarn dev
 
 ## Clean up and where to go next
 
-Remove the containers and the scratch folder when you are done — event data lives in the container, so removing it removes the data:
+Remove the containers and the scratch folder when you are done. MongoDB keeps its data in Docker volumes that a plain `docker compose down` leaves on disk, so add `--volumes` to delete the data too:
 
 ```shell
-docker compose down
+docker compose down --volumes
 ```
 
 - [Build a full app](https://www.cratis.io/build-a-full-app/) — the same shape, walked by hand, one vertical slice at a time.
 - The [C# templates](https://github.com/cratis/templates) — the four templates this post started from, with their documentation.
 - [Arc](https://www.cratis.io/arc/) — the CQRS application framework: commands, queries, validation, and proxy generation.
 - [Components](https://www.cratis.io/components/) — the React component library this post's `DataPage` and `CommandDialog` come from.
-- [Chronicle](https://www.cratis.io/chronicle/) — the event store and processing runtime underneath the read model, including its bundled local Workbench for inspecting the raw event log.
+- [Chronicle](https://www.cratis.io/chronicle/) — the event store and processing runtime underneath the read model. Chronicle Workbench provides a bundled local browser surface for authorized inspection of Chronicle runtime state and preview of supported projection behavior.
 
 ## Related posts
 
