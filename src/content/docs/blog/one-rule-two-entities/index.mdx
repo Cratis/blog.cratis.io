@@ -112,10 +112,10 @@ That is notation, not output: one line per guard, with the key, the event types 
 Back to the two tabs. Both requests read `MemberLoans` with `Active = 2`, and both pass the validator. The first to commit appends `BookBorrowed` to its book and `LoanTaken` to member 1. The second commit carries a guard on member 1 that says "no `LoanTaken` or `LoanReturned` after the position I read", and the first request just broke it. The kernel rejects the second append, and its book keeps its copy. The caller gets a `400` with the reason `concurrencyViolation`, the detail `ReadChanged`, and a message that names the model and key that moved:
 
 ```text
-MemberLoans 'member-1' changed after BorrowBook read it. Nothing from this command was written; submit it again.
+MemberLoans changed after BorrowBook read it. Nothing from this command was written; submit it again.
 ```
 
-If instead another member took the last copy of the same book, the book's guard is the one that fires, and the message says `BookStock 'isbn-1' changed after BorrowBook read it.` with the same ending. The validation result's state carries `readModel` and `key` as separate values, so a client can tell which side changed without parsing the text. Arc and Chronicle do not re-run the command. The caller reads again, and if it submits again, the validator sees three loans and refuses with "The member has reached the loan limit.", an ordinary rule failure.
+If instead another member took the last copy of the same book, the book's guard is the one that fires, and the message says `BookStock changed after BorrowBook read it.` with the same ending. The validation result's state carries `readModel`, so a client can tell which side changed without parsing the text. Arc and Chronicle do not re-run the command. The caller reads again, and if it submits again, the validator sees three loans and refuses with "The member has reached the loan limit.", an ordinary rule failure.
 
 Events that don't touch either guard leave the command alone. Another member's borrow of a different book, or an event on member 1 that `MemberLoans` doesn't fold, lets both events commit as usual. Member 1 borrowing a different book does conflict: that borrow appends `LoanTaken` to member 1.
 
@@ -211,7 +211,7 @@ guard course-1:  types=[CourseDefined, SeatTaken], after <tail before the Course
 guard student-1: types=[CourseJoined], after <tail before the StudentCourses read>
 ```
 
-`[FromEvent<CourseDefined>]` sets `Capacity` from the event with the same property name. A `SeatTaken` on the course after the read rejects the command with `CourseSeats 'course-1' changed…`, and a `CourseJoined` on the student, from the same student subscribing to another course, rejects it with `StudentCourses 'student-1' changed…`. Neither case writes anything.
+`[FromEvent<CourseDefined>]` sets `Capacity` from the event with the same property name. A `SeatTaken` on the course after the read rejects the command with `CourseSeats changed…`, and a `CourseJoined` on the student, from the same student subscribing to another course, rejects it with `StudentCourses changed…`. Neither case writes anything.
 
 A decision guards each key it reads, whether or not it writes there. A command that reads a member's standing and appends only to the book is still rejected if the member is suspended between its read and its commit. The guard is built from the read, not from the append.
 
@@ -248,7 +248,7 @@ If the set of keys a rule counts over can grow, the new keys are outside every g
 
 A rule also holds only as far as every writer that decides on it reads through a guard. An import job that appends `LoanTaken` to a member without reading `MemberLoans` doesn't check the limit. If its event lands inside our command's window, our guard on the member detects it and our command is the one rejected. If it lands after our commit, nothing checks it at all.
 
-The rest of the limits from the previous part apply to each read here: a `Revise` or `Redact` between read and commit is not detected, other event sequences and data outside Chronicle are not guarded, and with read protection Off, the default, both reads are plain snapshots that guard nothing.
+The rest of the limits from the previous part apply to each read here: a `Revise` or `Redact` between read and commit is not detected, other event sequences and data outside Chronicle are not guarded, and with read protection Off, the default before Arc 23, both reads are plain snapshots that guard nothing.
 
 :::tip[What to do when]
 - **A rule reads two entities and writes to both:** two read-model parameters on the validator, each with `[LookUpBy]`, and `Handle()` returning one `EventForEventSourceId` per entity.

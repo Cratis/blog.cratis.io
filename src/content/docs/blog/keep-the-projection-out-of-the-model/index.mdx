@@ -22,7 +22,6 @@ So this post is about the other option: what it is, when it earns its keep, and 
 
 - Model-bound and fluent are two ways to write the same kind of projection. Chronicle stores a projection definition either way and its projection engine runs it.
 - Model-bound gives you **cohesion**. Fluent gives you **separation**: a plain read model and a mapping you can read on its own.
-- In Kotlin and Java, fluent is also the way to express a mapping the annotations can't, such as toggling a flag per event type.
 - A reducer is not a third spelling of the same idea. It's your code, running in your application, that takes an event and the current state and returns the next state.
 - Start with model-bound. Reach for fluent when the attributes stop being readable or you want a read model without Chronicle attributes on it. Reach for a reducer when the logic reads better as code.
 
@@ -163,20 +162,16 @@ public record BookStatusModelBound(
 </TabItem>
 <TabItem label="Kotlin">
 
-> Kotlin does not support this workflow yet.
-> The model-bound `@SetFrom` annotation maps a property from an event, but there is
-> no equivalent to C#'s `[SetValue<TEvent>(...)]` for assigning a constant value —
-> so a flag like `isBorrowed` cannot be toggled per event type through model-bound
-> attributes alone. Track the client SDK issue, or use a reducer instead.
+> The Kotlin client assigns a constant value with
+> `@SetValue(BookBorrowed::class, value = "true")`, and `clear = true` to clear a value.
+> This tab has no sample.
 
 </TabItem>
 <TabItem label="Java">
 
-> Java does not support this workflow yet.
-> The model-bound `@SetFrom` annotation maps a property from an event, but there is
-> no equivalent to C#'s `[SetValue<TEvent>(...)]` for assigning a constant value —
-> so a flag like `isBorrowed` cannot be toggled per event type through model-bound
-> attributes alone. Track the client SDK issue, or use a reducer instead.
+> The Java client assigns a constant value with
+> `@SetValue(eventType = BookBorrowed.class, value = "true")`, and `clear = true` to clear a value.
+> This tab has no sample.
 
 </TabItem>
 <TabItem label="Elixir">
@@ -398,7 +393,7 @@ class BookStatusProjection implements IProjectionFor<BookStatusFluent> {
 
 Same events, same documents come out. Read the two next to each other and notice where your eyes go. In the model-bound version you read the model and learn the mapping as a side effect. In the fluent version you read one event at a time: *when a book is borrowed, set `IsBorrowed` to true and `BorrowedBy` to the member*. It's a bit more code, and for this tiny model I'd happily take the attributes.
 
-Now look at the Kotlin and Java tabs of the model-bound example. That's not me skipping something. Chronicle's docs say the model-bound `@SetFrom` annotation has no equivalent to C#'s `[SetValue<TEvent>(...)]`, so a flag like `isBorrowed` can't be toggled per event type through annotations alone. The note in the docs suggests tracking the client SDK issue or using a reducer instead, and the fluent example on the same page does it with `toValue(true)`. So in those clients, fluent isn't just a matter of taste.
+The Kotlin and Java tabs of the model-bound example have no sample, but the annotations can do this. `@SetValue` does the job of C#'s `[SetValue<TEvent>(...)]` there, with two differences: the constant is written as text, so `true` is `value = "true"`, and clearing a value is `clear = true`.
 
 ## When the attributes pile up
 

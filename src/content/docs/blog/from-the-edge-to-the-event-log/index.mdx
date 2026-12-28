@@ -139,7 +139,7 @@ The team brainstorms on a shared board with live cursors, transfers the events t
 
 ## Start it: from nothing to a running skeleton
 
-[`cratis new`](https://www.cratis.io/cli/new/) creates a full-stack skeleton from the [Cratis templates](https://www.cratis.io/templates/), in C# or on Spring Boot with Kotlin or Java, for the database you pick, with proxy generation configured:
+[`cratis new`](https://www.cratis.io/cli/new/) creates a full-stack skeleton from the [Cratis templates](https://www.cratis.io/templates/), in C#, in TypeScript on Node.js, or on Spring Boot with Kotlin or Java, for the database you pick (MongoDB only for TypeScript), with proxy generation configured:
 
 <Tabs syncKey="language">
 <TabItem label="C#">
@@ -165,12 +165,14 @@ cratis new cratis --language java -n MyApp -o MyApp
 </TabItem>
 <TabItem label="TypeScript">
 
-No TypeScript template: `--language` takes `csharp`, `kotlin` or `java`.
+```bash
+cratis new cratis --language typescript -n MyApp -o MyApp
+```
 
 </TabItem>
 <TabItem label="Elixir">
 
-No Elixir template: `--language` takes `csharp`, `kotlin` or `java`.
+No Elixir template: `--language` takes `csharp`, `kotlin`, `java` or `typescript`.
 
 </TabItem>
 </Tabs>
@@ -249,7 +251,7 @@ export class RegisterAuthor {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -536,7 +538,7 @@ describe('when deciding to register an author', () => {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -555,7 +557,7 @@ The C# specs can all be written with [Cratis Specifications](https://www.cratis.
 
 The author feature is in C#, but neither half of Cratis is limited to .NET or to one database.
 
-On the application side, Arc's [HTTP contract](https://www.cratis.io/arc/http-contract/) has three server implementations. Arc runs on ASP.NET Core in C#. [Arc for Kotlin](https://www.cratis.io/arc/backend/kotlin/) is a Spring Boot implementation for Kotlin and Java, published to Maven Central. [Arc for TypeScript](https://github.com/Cratis/Arc.TypeScript) is an early preview of a TypeScript command and query server on Node.js, available as source only and not on npm. Each generates TypeScript proxies for the frontend, and each has gaps of its own. In C#, Arc's queries can read from MongoDB or, through its [Entity Framework Core integration](https://www.cratis.io/arc/backend/csharp/entity-framework/), from a relational database. The Chronicle path in this post uses MongoDB.
+On the application side, Arc's [HTTP contract](https://www.cratis.io/arc/http-contract/) has three server implementations. Arc runs on ASP.NET Core in C#. [Arc for Kotlin](https://www.cratis.io/arc/backend/kotlin/) is a Spring Boot implementation for Kotlin and Java, published to Maven Central. [Arc for TypeScript](https://github.com/Cratis/Arc.TypeScript) is an early preview of a TypeScript command and query server on Node.js, published on npm. Each generates TypeScript proxies for the frontend, and each has gaps of its own. In C#, Arc's queries can read from MongoDB or, through its [Entity Framework Core integration](https://www.cratis.io/arc/backend/csharp/entity-framework/), from a relational database. The Chronicle path in this post uses MongoDB.
 
 On the event side, Chronicle has a first-class .NET SDK and [clients](https://www.cratis.io/chronicle-clients/) for TypeScript, Kotlin/Java (JVM) and Elixir, and each deployment picks a storage provider: MongoDB (the default), PostgreSQL, SQL Server or SQLite. Services in one system can use different clients against the same kernel. The clients aren't interchangeable, and [they differ](https://www.cratis.io/chronicle/clients/where-the-clients-differ/) in places such as the default concurrency check.
 
@@ -687,9 +689,9 @@ Each product ships on its own, with its own package, releases, license and suppo
 - **Live and in beta:** [Cratis Studio](https://cratis.studio). Open signup is coming soon at cratis.studio, with a 14-day free trial. Some of its features are still preview or experimental, and its AI features stay off until your organization configures a model provider.
 - **Running our own engineering today, coming soon for others:** [Cratis Direct](https://cratis.direct). Access opens in stages at cratis.direct, the login admits only accounts we've enabled, and it works only with GitHub.
 - **Experimental:** Stage, Scene and Prologue, including Prologue inside Cratis Studio, and Narrator and Prompter. Syntax and behavior can still change.
-- **Early preview, available as source only, not on npm:** Arc for TypeScript, whose Chronicle integration is experimental.
+- **Early preview, published on npm:** Arc for TypeScript, whose Chronicle integration is experimental.
 - **Preview:** the Cratis AI corpus and its hooks.
-- **.NET only today:** Arc read protection and Arc aggregates in the published packages. The Arc for TypeScript source preview has an experimental aggregate root. Chronicle's decision reads are in the .NET and Elixir clients.
+- **.NET only today:** Arc read protection. Arc aggregates are in .NET and, experimentally, in Arc for TypeScript. Chronicle's decision reads are in the .NET, TypeScript and Elixir clients.
 
 For the company side of Cratis, who we are and how we work with teams, see [cratis.no](https://cratis.no).
 
@@ -697,5 +699,5 @@ For the company side of Cratis, who we are and how we work with teams, see [crat
 
 Pick the moment you're in.
 
-- **Starting fresh:** `cratis new cratis --language csharp -n MyApp -o MyApp` (or `kotlin`, or `java`), then follow [Build a full app](https://www.cratis.io/build-a-full-app/). Keep each feature in one folder. With the .NET 10 SDK, `dotnet new install Cratis.Templates` and then `dotnet new cratis` gets you the same C# skeleton.
+- **Starting fresh:** `cratis new cratis --language csharp -n MyApp -o MyApp` (or `kotlin`, `java`, or `typescript`), then follow [Build a full app](https://www.cratis.io/build-a-full-app/). Keep each feature in one folder. With the .NET 10 SDK, `dotnet new install Cratis.Templates` and then `dotnet new cratis` gets you the same C# skeleton.
 - **With an assistant:** run [`cratis ai install`](https://www.cratis.io/ai/getting-started/) for the harnesses, profiles and languages you use, keep `cratis screenplay validate` and your build in the assistant's loop, and review its work as a proposal, a model, a spec and the event log.

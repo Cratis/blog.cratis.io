@@ -113,7 +113,7 @@ public final class AuthorNameValidator implements ConceptValidator<AuthorName> {
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early source preview whose packages aren't on npm yet:
+From Arc for TypeScript, an early preview published on npm:
 
 ```typescript
 @pii()
@@ -134,7 +134,7 @@ export class AuthorNameValidator extends ConceptValidator<AuthorName> {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist, so there's no validator. The Chronicle Elixir client declares the concept:
+Arc for Elixir is a source preview, so this tab has no Arc validator. The Chronicle Elixir client declares the concept:
 
 ```elixir
 defmodule MyApp.AuthorName do
@@ -270,7 +270,7 @@ export class AssessLoan {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -281,7 +281,7 @@ The member is the string `applicant` in every tab, because that's the field name
 
 ## State is a snapshot unless it's protected
 
-A rule about current state reads a read model, and Arc can [hand one](https://www.cratis.io/arc/backend/csharp/chronicle/read-models/injecting-into-commands/) to a validator, `Provide()` or `Handle()`, found by the command's key. With read protection Off, the default, what arrives is a snapshot, and another request can append between the read and the write. With `<CratisReadProtection>On</CratisReadProtection>`, a read-model parameter is folded fresh from the event log and guards the append for that key. Neither makes a name unique: two registrations of the same name are two different keys, so the uniqueness rule isn't a validator either way.
+A rule about current state reads a read model, and Arc can [hand one](https://www.cratis.io/arc/backend/csharp/chronicle/read-models/injecting-into-commands/) to a validator, `Provide()` or `Handle()`, found by the command's key. With read protection Off, the default before Arc 23, what arrives is a snapshot, and another request can append between the read and the write. With `<CratisReadProtection>On</CratisReadProtection>`, a read-model parameter is folded fresh from the event log and guards the append for that key. Neither makes a name unique: two registrations of the same name are two different keys, so the uniqueness rule isn't a validator either way.
 
 In .NET, a command can also opt in on its own with `[ProtectedDecision]`, which changes what a `DecisionRead<T>` parameter in `Provide()` or `Handle()` means. The read is enrolled in the command's Chronicle unit of work, and if an event that would change it is appended for the same key before the command commits, the command fails with a `concurrencyViolation` result and appends nothing. Arc doesn't re-run it. Outside read protection On, such a command's validator stays parameterless. Renaming a ledger shows the shape:
 
@@ -387,7 +387,7 @@ export class RegisterAuthor {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist, so there's no command. The Chronicle Elixir client declares the event and its constraint:
+Arc for Elixir is a source preview, so this tab has no Arc command. The Chronicle Elixir client declares the event and its constraint:
 
 ```elixir
 defmodule MyApp.Events.AuthorRegistered do
@@ -406,7 +406,7 @@ The constraints you declare come in two kinds, a unique property and one event o
 
 The kernel's own message names the event type and the member and leaves the value out, because a value worth keeping unique usually identifies someone. The .NET, Kotlin, Java and TypeScript clients replace it with the declared message, and fill `{PropertyName}` and `{PropertyValue}` from the violation's details. The Elixir client replaces it too, with a `message:` string or a `{Module, :function}` callback that reads the violation's details, and returns the violations inside `{:error, {:constraint_violations, violations}}`.
 
-Two more checks need nothing on the event. An append into an event stream that's been [closed](https://www.cratis.io/chronicle/closing-streams/) fails with a `StreamClosed` violation, and closing a stream is a call in the .NET and Elixir clients. An append that carries a concurrency scope fails when matching events were appended after the read it was decided on, and by default the first append into a scope isn't checked at all.
+Two more checks need nothing on the event. An append into an event stream that's been [closed](https://www.cratis.io/chronicle/closing-streams/) fails with a `StreamClosed` violation, and closing a stream is a call in every client. An append that carries a concurrency scope fails when matching events were appended after the read it was decided on, and by default the first append into a scope isn't checked at all.
 
 ## Back to the field
 

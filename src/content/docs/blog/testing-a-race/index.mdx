@@ -105,7 +105,7 @@ Line by line:
 The validation result carries the same message a caller gets:
 
 ```text
-BookStock 'isbn-1' changed after BorrowBook read it. Nothing from this command was written; submit it again.
+BookStock changed after BorrowBook read it. Nothing from this command was written; submit it again.
 ```
 
 ![A diagram titled Where the competitor lands. Inside a frame labeled One command, as in production, four cards run left to right: Read, BookStock at p; Decide, validator and Handle; Commit, guarded by p; and a red card, 400 ReadChanged. Below, a card labeled Given, CopyAdded, seeded first, points to Read. A card labeled Competitor, BookBorrowed for isbn-1, appended after the read, points to Commit. A band reads The competitor lands after p. The commit sees it.](./where-the-competitor-lands.png)
@@ -171,10 +171,10 @@ public class when_the_member_takes_another_loan_first
 }
 ```
 
-The message names the model and the key that changed:
+The message names the model that changed:
 
 ```text
-MemberLoans 'member-1' changed after BorrowBook read it. Nothing from this command was written; submit it again.
+MemberLoans changed after BorrowBook read it. Nothing from this command was written; submit it again.
 ```
 
 Neither the book's `BookBorrowed` nor the member's `LoanTaken` is written. Write the same test with the competitor on the book, a `BookBorrowed` for `isbn-1`, and it's refused too. One test per key you read is the way to find a key that isn't guarded, for example a model that is read through a key other than the one you expected.

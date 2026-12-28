@@ -465,7 +465,7 @@ public record PlaceOrder(@CommandKey OrderId id, CustomerId customerId, Money to
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early source preview whose packages aren't on npm yet:
+From Arc for TypeScript, an early preview published on npm:
 
 ```typescript
 import { command, key, optional } from '@cratis/arc.core';
@@ -493,7 +493,7 @@ export class PlaceOrder {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
 
 ```elixir
 defmodule MyApp.PlaceOrder do
@@ -629,7 +629,7 @@ Behind the call, Chronicle does five things in order:
 
 Metadata you leave out gets a stored default: event source type `Default`, event stream type `All` and event stream id `Default`. Every client can supply the time the event occurred. Otherwise the server stamps it, which is what you want in almost every case. Setting `Occurred` yourself bypasses the server's clock and can break anything that relies on time ordering, so it belongs to imports and replays of existing history.
 
-[Cross-cutting properties](https://www.cratis.io/chronicle/events/cross-cutting-properties/) cover data that belongs on every event and in no domain method. A class implementing `ICanProvideAdditionalEventInformation` is discovered automatically, and it can add a tenant id to each append without the code that appends ever touching it. In .NET, the client adds cross-cutting properties before the event is sent.
+[Cross-cutting properties](https://www.cratis.io/chronicle/events/cross-cutting-properties/) cover data that belongs on every event and in no domain method. A class implementing `ICanProvideAdditionalEventInformation` is discovered automatically, and it can add a tenant id to each append without the code that appends ever touching it. In .NET, the client adds cross-cutting properties before the event is sent. In TypeScript you pass an `eventEnrichmentProviders` client option instead.
 
 A provider is a small class:
 
@@ -664,7 +664,21 @@ Java does not support this workflow yet.
 </TabItem>
 <TabItem label="TypeScript">
 
-TypeScript does not support this workflow yet.
+```typescript
+import { ChronicleClient, ChronicleOptions, Guid, type EventEnrichmentProvider } from '@cratis/chronicle';
+
+const addCrossCuttingEventProperties: EventEnrichmentProvider = content => {
+    // The registered schemas for events handled by this client must allow these fields.
+    content.something = Guid.create().toString();
+    content.someTime = new Date().toISOString();
+};
+
+function createClientWithCrossCuttingEventProperties(connectionString: string): ChronicleClient {
+    return new ChronicleClient(ChronicleOptions.fromConnectionString(connectionString, {
+        eventEnrichmentProviders: [addCrossCuttingEventProperties]
+    }));
+}
+```
 
 </TabItem>
 <TabItem label="Elixir">
@@ -978,7 +992,7 @@ Event sourcing is a choice per part of a system. A small current-state form wher
 
 Each decision sits in one place. The uniqueness rule sits on the event, `[PII]` goes on a value's type, and the tenant header is set once in Arc's configuration.
 
-The kernel contract is shared across Chronicle's clients, and some behavior around it lives in the client. Resolving `[Subject]` at append time happens in the .NET client and, as the `subject:` option of the event type, in the Elixir client, and only .NET has the default concurrency check; the Kotlin/Java, TypeScript and Elixir clients request none by default. [Where the clients differ](https://www.cratis.io/chronicle/clients/where-the-clients-differ/) lists the other gaps.
+The kernel contract is shared across Chronicle's clients, and some behavior around it lives in the client. Resolving `[Subject]` at append time happens in the .NET client, as `@subject()` in the TypeScript client and, as the `subject:` option of the event type, in the Elixir client, and only .NET has the default concurrency check; the Kotlin/Java, TypeScript and Elixir clients request none by default. [Where the clients differ](https://www.cratis.io/chronicle/clients/where-the-clients-differ/) lists the other gaps.
 
 Of all the design decisions in an event-sourced system, the events are the most expensive to change later. A projection can be fixed and replayed. An event type that merged three decisions into one field-by-field update stays in the log for as long as the log exists, and every consumer written against it inherits the guesswork.
 

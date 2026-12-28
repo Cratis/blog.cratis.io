@@ -203,7 +203,7 @@ In many CQRS codebases, including the Arc style this series uses, the side that 
 
 Folding the state fresh from the events doesn't close it either. A fresh read is a correct snapshot of the moment it was taken, and an append that follows it is not conditioned on it. A stream's expected version helps when the rule lives entirely in the one stream you append to. It says nothing about a read model built from other events, or about a second entity the rule depends on.
 
-Arc is no exception. With read protection Off, [which is the default](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/), "an injected read model is a plain read, it returns a snapshot, and it guards nothing." The next part starts from exactly that command.
+Arc is no exception. With read protection Off, [which was the default before Arc 23](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/), "an injected read model is a plain read, it returns a snapshot, and it guards nothing." The next part starts from exactly that command.
 
 What event sourcing does give you is a way to say what the decision depended on. An event log is ordered, and every event has a position. A decision can note the position before it reads, fold the events it needs, and append with a condition: only if no event that would have changed what I read has arrived since. That's not a lock. Nothing waits, and a conflict is an answer: the state changed, read again and decide again. The condition can be as narrow as the rule: the event types that build this read model, for this key. The rest of the series is about that condition, how to get one, and where it stops.
 

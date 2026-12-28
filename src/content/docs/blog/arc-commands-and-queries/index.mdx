@@ -95,12 +95,12 @@ export class RegisterAuthor {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
 
-The TypeScript tab is Arc for TypeScript, an early source preview whose packages aren't on npm yet.
+The TypeScript tab is Arc for TypeScript, an early preview published on npm.
 
 That's the whole command. [Arc](https://www.cratis.io/arc/) gives it an HTTP route and runs validation and [declared authorization](https://www.cratis.io/arc/backend/csharp/authorizing-commands-and-queries/) on it (`[Authorize]`, roles and policies). The handler returns an `AuthorRegistered` event, and the command can [append the event it returns](https://www.cratis.io/arc/backend/csharp/chronicle/commands/events/). You write no controller, no DTO and no registration list, and the name travels as a typed value instead of a bare string. The service code, the authorization policy and the storage stay yours.
 
@@ -217,7 +217,7 @@ public final class AuthorNameValidator implements ConceptValidator<AuthorName> {
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early source preview whose packages aren't on npm yet:
+From Arc for TypeScript, an early preview published on npm:
 
 ```typescript
 export class AuthorId extends ConceptAs<Guid> {
@@ -246,7 +246,7 @@ export class AuthorNameValidator extends ConceptValidator<AuthorName> {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist, so there's no validator. The Chronicle Elixir client declares the two concepts:
+Arc for Elixir is a source preview, so this tab has no Arc validator. The Chronicle Elixir client declares the two concepts:
 
 ```elixir
 defmodule MyApp.AuthorId do
@@ -323,7 +323,7 @@ export class RegisterNewAuthor {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -400,7 +400,7 @@ export class AssessLoan {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -571,7 +571,7 @@ export class DebitAccounts {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -700,7 +700,7 @@ export class IdeaTitleValidator extends ConceptValidator<IdeaTitle> {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>

@@ -8,7 +8,7 @@ description: "Event sourcing beyond .NET: Chronicle clients for Kotlin, Java, Ty
 date: 2026-09-30T09:12:00Z
 lastUpdated: 2026-10-15
 authors: sindre
-excerpt: "Chronicle has clients for .NET, Kotlin and Java, TypeScript and Elixir, and Arc has servers on ASP.NET Core, Spring Boot and, as a source preview, Node.js. What each one gives you today, which registry it comes from, and the defaults that still differ from .NET."
+excerpt: "Chronicle has clients for .NET, Kotlin and Java, TypeScript and Elixir, and Arc has servers on ASP.NET Core, Spring Boot and, as an early preview, Node.js. What each one gives you today, which registry it comes from, and the defaults that still differ from .NET."
 tags:
   - arc
   - chronicle
@@ -121,14 +121,14 @@ export class CreateTask {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
 
 The command returns the event, and Arc's Chronicle integration, which the sample uses, appends it to the event source named by `@CommandKey`. Arc for Kotlin also has validation, authorization, tenancy, observable queries and in-process command scenarios. It isn't at parity with .NET. Command operations and aggregates aren't in it, and it runs only on Spring Boot.
 
-The Node.js command is a decorated class, as in the source-only Tasks sample described in [*Arc for TypeScript, from source*](/beyond-dotnet/#arc-for-typescript-from-source):
+The Node.js command is a decorated class, as in the Tasks sample described in [*Arc for TypeScript, from source*](/beyond-dotnet/#arc-for-typescript-from-source):
 
 ```typescript
 @command()
@@ -226,7 +226,7 @@ export class TaskView {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -316,7 +316,7 @@ The client needs Elixir 1.18 or later and a kernel with contracts 19.19 or later
 
 ## Arc for TypeScript, from source
 
-[Arc for TypeScript](https://www.cratis.io/arc/backend/typescript/getting-started/) is an early source preview of a TypeScript command and query server on Node.js. Its packages aren't on npm, its version starts with 0, and its APIs can change. You run it from a clone, for example with `yarn workspace @cratis/arc.core.sample.tasks start`. Next to the `RegisterTask` command above, the Tasks sample has a live query:
+[Arc for TypeScript](https://www.cratis.io/arc/backend/typescript/getting-started/) is an early preview of a TypeScript command and query server on Node.js. Its packages are on npm, for example `npm install @cratis/arc.core`, and its APIs can change. The samples run from a clone, for example with `yarn workspace @cratis/arc.core.sample.tasks start`. Next to the `RegisterTask` command above, the Tasks sample has a live query:
 
 ```typescript
 @readModel()
@@ -344,7 +344,7 @@ These are the [differences between the clients](https://www.cratis.io/chronicle/
 | Concurrency on append, by default | Reads the tail, sends the expected sequence number | `ConcurrencyScope.none` | No check | No check |
 | Expect no matching event | `ExpectingNoMatchingEvent` | `withExpectsNoMatchingEvent()` | `EventSequenceNumber.beforeFirst` as the scope's sequence number | `ConcurrencyScope.expecting_no_matching_event/1` |
 | What an append returns | `AppendResult` | `AppendResult` | `AppendResult` | `:ok` or an error tuple, and a result from `append_with_result` |
-| Subject for personal data | Resolves `[Subject]` | The event source id | The event source id | Resolves the `subject:` option of the event type |
+| Subject for personal data | Resolves `[Subject]` | The event source id | Resolves `@subject()` | Resolves the `subject:` option of the event type |
 | `AllowNewEncryptionKeyFor` | Yes | No | Yes | Yes |
 | Reactors and replay | `[OnceOnly]`, `[Replay]` | `@OnceOnly`, `@Replay` | `@onceOnly()`, `@replay()` | `once_only:`, `handle_replay/2` |
 | Delivery identity for reactors | `ReactorDelivery.Id` | Build your own key | Build your own key | `delivery_id` in the event context |
@@ -504,7 +504,7 @@ end
 </TabItem>
 </Tabs>
 
-An append that depends on an earlier read needs an explicit scope on every client. The .NET default only catches an append that lands between its own read of the tail and its write, and the first append into an empty scope isn't checked unless you opt in. Outside .NET, an append without a scope isn't checked at all. The subject row matters for [personal data](https://www.cratis.io/chronicle/concepts/subject/): outside .NET and Elixir, pass the subject explicitly whenever it isn't the event source, and in Elixir name the field that holds it with `subject:` on the event type. [*Personal data in an event log*](/personal-data-in-an-event-log/) explains what the subject decides. A reactor that needs a stable key for its side effects has one on .NET and in Elixir, and elsewhere you build it from the event store, the namespace, the sequence, the reactor and the position, as [*Reacting to facts*](/reacting-to-facts/) describes. Seeding behaves differently per client as well, in what it targets and how it handles duplicates.
+An append that depends on an earlier read needs an explicit scope on every client. The .NET default only catches an append that lands between its own read of the tail and its write, and the first append into an empty scope isn't checked unless you opt in. Outside .NET, an append without a scope isn't checked at all. The subject row matters for [personal data](https://www.cratis.io/chronicle/concepts/subject/): on Kotlin and Java, pass the subject explicitly whenever it isn't the event source, and in Elixir name the field that holds it with `subject:` on the event type. [*Personal data in an event log*](/personal-data-in-an-event-log/) explains what the subject decides. A reactor that needs a stable key for its side effects has one on .NET and in Elixir, and elsewhere you build it from the event store, the namespace, the sequence, the reactor and the position, as [*Reacting to facts*](/reacting-to-facts/) describes. Seeding behaves differently per client as well, in what it targets and how it handles duplicates.
 
 ![A diagram titled The same fact in four languages, four cards in a two-by-two grid: C#, Kotlin, TypeScript and Elixir. Each card shows the event-type declaration: [EventType] on a record AuthorRegistered in C#, @EventType on a data class TaskCreated in Kotlin, @eventType() on a class OrderPlaced in TypeScript, and use Chronicle.Events.EventType with the label defstruct with typed defaults in Elixir. Under each card a chip names the default concurrency on append: optimistic tail check for C#, none for Kotlin, TypeScript and Elixir. A band along the bottom reads: Concurrency on append, by default.](./same-fact-four-languages.png)
 

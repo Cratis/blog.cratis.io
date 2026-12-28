@@ -813,7 +813,7 @@ public class SellCopyValidator : CommandValidator<SellCopy>
 }
 ```
 
-`Provide()` fetches the price from the service before `Handle()` runs, and `Handle()` puts the amount into `CopySold`. The `CopiesInStock` parameter is guarded as usual: if another `CopySold` for the book lands between the read and the commit, the command is refused with `CopiesInStock 'book-1' changed after SellCopy read it.` and nothing is written. The price is not guarded. Read protection can't see what `IPriceList` does, and a price that changes a millisecond after `Provide()` read it doesn't stop the command. What you get instead is a record: the event carries the price the decision used, so nobody has to reconstruct it later from a service that has moved on.
+`Provide()` fetches the price from the service before `Handle()` runs, and `Handle()` puts the amount into `CopySold`. The `CopiesInStock` parameter is guarded as usual: if another `CopySold` for the book lands between the read and the commit, the command is refused with `CopiesInStock changed after SellCopy read it.` and nothing is written. The price is not guarded. Read protection can't see what `IPriceList` does, and a price that changes a millisecond after `Provide()` read it doesn't stop the command. What you get instead is a record: the event carries the price the decision used, so nobody has to reconstruct it later from a service that has moved on.
 
 **Never rely on** the external value being guarded. **Too much:** guarding state you don't decide from.
 

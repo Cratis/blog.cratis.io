@@ -4,7 +4,7 @@ series:
   title: "Decisions that hold"
   order: 8
 seoTitle: "The same guard without Arc: decision reads"
-description: "A Chronicle decision read notes the log position, folds the key and appends with that read as the guard. Write it yourself in .NET or Elixir, without Arc."
+description: "A Chronicle decision read notes the log position, folds the key and appends with that read as the guard. Write it yourself in .NET, TypeScript or Elixir, without Arc."
 date: 2026-11-09T09:00:00Z
 authors: sindre
 excerpt: "Under Arc's read protection is one Chronicle call you can make yourself: note where the log was, fold the state, and append only if nothing it depended on arrived since. This part writes that guard by hand, and says exactly what it is in DCB terms and what it is not."
@@ -36,7 +36,7 @@ Without Arc, those three are yours: take the read as a decision read, attach it 
 
 ## A decision read and a guarded append
 
-The smallest form guards one append. A workshop has a fixed number of places, and a booking may only be made while one is free. [Decision reads](https://www.cratis.io/chronicle/read-models/decision-reads/) exist in the .NET and Elixir clients:
+The smallest form guards one append. A workshop has a fixed number of places, and a booking may only be made while one is free. [Decision reads](https://www.cratis.io/chronicle/read-models/decision-reads/) exist in the .NET, TypeScript and Elixir clients:
 
 <Tabs syncKey="language">
 <TabItem label="C#">
@@ -169,7 +169,42 @@ end
 </TabItem>
 <TabItem label="TypeScript">
 
-The TypeScript client does not have decision reads yet.
+With the TypeScript client, `getDetached` returns the read and `appendMany` takes it as the guard:
+
+```typescript
+import { DecisionRead, eventType, fromEvent, IEventStore } from '@cratis/chronicle';
+
+@eventType()
+class DetachedDecisionOrderPlaced {
+    placed = true;
+}
+
+@fromEvent(DetachedDecisionOrderPlaced)
+class DetachedDecisionOrderEligibility {
+    id = '';
+    placed = false;
+}
+
+async function placeOrderFromDetachedRead(store: IEventStore, orderId: string,
+    canPlace: (read: DecisionRead<DetachedDecisionOrderEligibility>) => boolean) {
+    const decisions = store.decisionReads;
+    if (!decisions) throw new Error('Decision reads are unavailable');
+
+    const read = await decisions.getDetached(DetachedDecisionOrderEligibility, orderId);
+    // The policy can inspect read.exists, including the absent case.
+    if (!canPlace(read)) return { status: 'denied' } as const;
+
+    const result = await decisions.appendMany(store.eventLog, [
+        { eventSourceId: orderId, event: new DetachedDecisionOrderPlaced() }
+    ], [read]);
+    if (result.conflicts.length) {
+        // Read and decide again before trying another append.
+        return { status: 'conflict', conflicts: result.conflicts } as const;
+    }
+    if (!result.isSuccess) return { status: 'failed', result } as const;
+    return { status: 'placed' } as const;
+}
+```
 
 </TabItem>
 </Tabs>
@@ -344,6 +379,7 @@ Everything here is opt-in, append by append. That is the trade: code that calls 
 :::tip[What to do when]
 - **One read, one append:** `GetDetached<T>(key)`, then `AppendMany(…, guardedBy: [read])`, then check `IsSuccess` and `GetDecisionConflicts([read])`.
 - **The read and the append are in different places in a request:** `IDecisionReads.Get<T>` in the request's unit of work, `Transactional.Append`, and `IUnitOfWorkCompletionFeature.CommitAsync()` before you respond.
+- **In TypeScript:** `decisionReads.getDetached`, and pass the read to `decisions.appendMany`.
 - **In Elixir:** `DecisionReads.get` inside `Chronicle.decide`, and match on `{:error, %DecisionConflict{}}`.
 - **No read model fits:** note the tail, then read, then append with a `ConcurrencyScope` built from that tail.
 - **A value may be claimed once:** a [constraint](https://www.cratis.io/chronicle/constraints/), not a decision read.
@@ -352,7 +388,7 @@ Everything here is opt-in, append by append. That is the trade: code that calls 
 
 Chronicle's [decision reads](https://www.cratis.io/chronicle/read-models/decision-reads/) page covers the unit-of-work lifecycle, stream-scoped reads and admitted shapes in full. [Choosing how a rule holds](https://www.cratis.io/chronicle/dynamic-consistency-boundary/choosing/) compares decision reads with constraints and scopes, and Arc's [pitfalls](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/pitfalls/#results-you-must-check-when-you-use-chronicle-directly) page lists the results to check when you call Chronicle directly.
 
-*The .NET examples need Cratis.Chronicle and Cratis.Chronicle.AspNetCore 19.68.0 or later (decision reads themselves arrived in 19.9.0; the scope behaviour described here in 19.68.0), and the Elixir example needs the Elixir client 3.13.0 or later. Decision reads need a Chronicle server of 19.0.0 or later; on servers older than 19.40.1, an append renumbered after a duplicate-sequence collision is not checked again.*
+*The .NET examples need Cratis.Chronicle and Cratis.Chronicle.AspNetCore 19.68.0 or later (decision reads themselves arrived in 19.9.0; the scope behaviour described here in 19.68.0), the TypeScript example needs `@cratis/chronicle` 6.88.0 or later, and the Elixir example needs the Elixir client 3.13.0 or later. Decision reads need a Chronicle server of 19.0.0 or later; on servers older than 19.40.1, an append renumbered after a duplicate-sequence collision is not checked again.*
 
 ---
 
