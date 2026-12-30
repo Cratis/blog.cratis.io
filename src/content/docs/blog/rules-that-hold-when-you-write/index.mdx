@@ -6,6 +6,7 @@ series:
 seoTitle: "Event sourcing constraints and concurrency at write time"
 description: "Enforce rules at write time in an event-sourced system: Chronicle constraints, concurrency scopes, decision reads and Arc aggregates, and what each covers."
 date: 2026-09-30T09:05:00Z
+lastUpdated: 2026-10-16
 authors: sindre
 excerpt: "Checking a plain read model before you append enforces nothing. Constraints, concurrency scopes, decision reads, Arc's read protection and Arc aggregates check at write time, and each reaches a different set of appends."
 tags:
@@ -26,7 +27,7 @@ An event-sourced system has no table to put a `UNIQUE` index on. A rule that has
 
 The author feature needs a name to stay unique within the user's organization. Chronicle and Arc have four tools for rules like that, and they differ in what they check, where the check runs and which clients have them.
 
-With Arc's read protection Off, the default, a read-model race approves "Withdraw 200" twice against a lagging balance in Arc's [bank-account example](https://www.cratis.io/arc/backend/csharp/chronicle/aggregates/). Neither check was wrong. Both were answered from state that hadn't caught up yet.
+With Arc's read protection Off, the default before Arc 23, a read-model race approves "Withdraw 200" twice against a lagging balance in Arc's [bank-account example](https://www.cratis.io/arc/backend/csharp/chronicle/aggregates/). Neither check was wrong. Both were answered from state that hadn't caught up yet.
 
 ![A diagram titled Two requests, one name. Two RegisterAuthor cards for Jane Austen, each noting that a check against a lagging read model passes. Both arrows lead into a frame labeled Chronicle kernel, to one constraint card: unique name, UniqueAuthorName, checked at append, per namespace. From the constraint, the first append goes to a green card, admitted, AuthorRegistered, and the second to a red card, constraint violation, nothing appended.](./two-requests-one-name.png)
 
@@ -378,7 +379,7 @@ A violation comes back as a failed append. The result names the constraint and c
 
 ## When one event isn't enough
 
-Uniqueness is the easy invariant. "A member can have at most three books on loan" spans many events, and there you have choices. Chronicle [supports decisions scoped this way](https://www.cratis.io/chronicle/dynamic-consistency-boundary/), what the community calls a [dynamic consistency boundary](https://dcb.events/), through constraints, concurrency scopes and, in the .NET and Elixir clients, decision reads.
+Uniqueness is the easy invariant. "A member can have at most three books on loan" spans many events, and there you have choices. Chronicle [supports decisions scoped this way](https://www.cratis.io/chronicle/dynamic-consistency-boundary/), what the community calls a [dynamic consistency boundary](https://dcb.events/), through constraints, concurrency scopes and, in the .NET, TypeScript, Elixir and Go clients, decision reads.
 
 **Concurrency scopes** make an append fail if matching events were appended since you read. By default, the first append into a scope isn't checked unless you opt in, per append with `ExpectingNoMatchingEvent()` in .NET (the JVM and TypeScript clients have an equivalent), or with the `CheckFirstAppendIntoAScope` setting. The Elixir client asks for it per scope with `ConcurrencyScope.expecting_no_matching_event/1`, or for every first append that has no explicit scope, through the client's `concurrency: [default: :optimistic, check_first_append: true]` option. The [concurrency docs](https://www.cratis.io/chronicle/events/concurrency/) have the details.
 
@@ -528,23 +529,23 @@ Not available in Arc for Java.
 </TabItem>
 <TabItem label="TypeScript">
 
-Aggregates aren't in any published Arc for TypeScript package, because Arc for TypeScript isn't on npm.
+Arc for TypeScript has an experimental [aggregate root](https://www.cratis.io/arc/backend/typescript/chronicle/aggregates/) in `@cratis/arc.chronicle`.
 
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
 
-Arc discovers the aggregate, loads its history for the command's key before `Handle` runs, and commits its events in the command's transaction. Arc notes the log position when it loads the history and guards the commit with a scope built from it, for the event types the aggregate handles, and in the published Arc packages aggregates are .NET only. The Arc for TypeScript source preview has an experimental aggregate root.
+Arc discovers the aggregate, loads its history for the command's key before `Handle` runs, and commits its events in the command's transaction. Arc notes the log position when it loads the history and guards the commit with a scope built from it, for the event types the aggregate handles, and in the published Arc packages aggregates are in .NET and, experimentally, in TypeScript.
 
 ![A diagram titled Three ways to guard a rule, three columns side by side. Chronicle, unique constraint: checked in the kernel at append, per event sequence and namespace. Chronicle, decision read: the append is guarded by the read it decided from. Arc, aggregate: loads one key's history and commits in the command. A band underneath reads: All three append to the same event log.](./consistency-choices.png)
 
 *Three ways to guard a rule, from narrowest to most familiar.*
 
-We'd reach for a constraint first, a decision read when the rule really spans events, and an aggregate when your team thinks in aggregates and the boundary is genuinely fixed. Arc's own framing helps here. A read model answers "what does this look like now?" and an aggregate answers "is this change allowed?". They compose well. With Arc's read protection Off, the default, a validator over the read model is a fast, friendly message and the write side has to enforce the invariant. With read protection On, the same validator's read is folded fresh and guards the command's append.
+We'd reach for a constraint first, a decision read when the rule really spans events, and an aggregate when your team thinks in aggregates and the boundary is genuinely fixed. Arc's own framing helps here. A read model answers "what does this look like now?" and an aggregate answers "is this change allowed?". They compose well. With Arc's read protection Off, the default before Arc 23, a validator over the read model is a fast, friendly message and the write side has to enforce the invariant. With read protection On, the same validator's read is folded fresh and guards the command's append.
 
 ## Concurrency scopes up close
 
@@ -859,9 +860,9 @@ The admitted shape is narrower than "keyed by the event source". It has to be a 
 
 Each attempt costs two tail calls, a fresh projection session and a fold over the key's entire history, and a read can take up to three attempts. The first read per model type adds two calls that list definitions. The longer the history, the more a read costs.
 
-Decision reads need kernel 19.0.0 or newer and exist in the .NET and Elixir clients. A strict unit-of-work lifecycle is opt-in through `UnitOfWorkLifecyclePolicy.Strict` and becomes the default in the next major release. In ASP.NET Core the middleware normally completes the unit after the response has been written, so a conflict is reported too late to change that response. An action can ask for an early commit through `IUnitOfWorkCompletionFeature`.
+In the .NET, TypeScript and Elixir clients, decision reads need kernel 19.0.0 or newer. The Go client has them too, and needs both server and protocol 19.254.0 or newer, on major 19. A strict unit-of-work lifecycle is opt-in through `UnitOfWorkLifecyclePolicy.Strict` and becomes the default in the next major release. In ASP.NET Core the middleware normally completes the unit after the response has been written, so a conflict is reported too late to change that response. An action can ask for an early commit through `IUnitOfWorkCompletionFeature`.
 
-The guard covers the event-log tail for that event source. Revisions, redactions, migration replacements, other sequences, external data and definition changes aren't guarded, and the guard assumes a single, ordered writer to the event log. In [dynamic consistency boundary](https://dcb.events/) terms, decision reads are the concrete .NET and Elixir API for reading what you decide on and guarding the write with it, next to the constraints, scopes and metadata tags that [Chronicle's DCB support](https://www.cratis.io/chronicle/dynamic-consistency-boundary/) already rests on.
+The guard covers the event-log tail for that event source. Revisions, redactions, migration replacements, other sequences, external data and definition changes aren't guarded, and the guard assumes a single, ordered writer to the event log. In [dynamic consistency boundary](https://dcb.events/) terms, decision reads are the concrete .NET, TypeScript, Elixir and Go API for reading what you decide on and guarding the write with it, next to the constraints, scopes and metadata tags that [Chronicle's DCB support](https://www.cratis.io/chronicle/dynamic-consistency-boundary/) already rests on.
 
 ## How an Arc command carries them
 
@@ -928,7 +929,7 @@ public record TransferFunds(AccountId fromAccountId, AccountId toAccountId, Amou
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early source preview whose packages aren't on npm yet. A value set on an entry wins over the decorators:
+From Arc for TypeScript, published on npm with fewer features than Arc for .NET. A value set on an entry wins over the decorators:
 
 ```typescript
 @command()
@@ -951,7 +952,7 @@ export class TransferFunds {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist. With the Chronicle Elixir client, one call appends both events:
+Arc for Elixir is a preview, available on Hex. With the Chronicle Elixir client, one call appends both events:
 
 ```elixir
 defmodule MyApp.TransferService do
@@ -1027,7 +1028,7 @@ public record OpenAccount(@CommandKey AccountId accountId, AccountName name, Amo
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early source preview whose packages aren't on npm yet:
+From Arc for TypeScript, published on npm with fewer features than Arc for .NET:
 
 ```typescript
 @command()
@@ -1047,7 +1048,7 @@ export class OpenAccount {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist. With the Chronicle Elixir client, the scope travels on the event:
+Arc for Elixir is a preview, available on Hex. With the Chronicle Elixir client, the scope travels on the event:
 
 ```elixir
 defmodule MyApp.OpenAccount do
@@ -1070,7 +1071,7 @@ end
 </TabItem>
 </Tabs>
 
-`WithdrawFunds` can also decide from a read model instead of an aggregate. Arc resolves the balance by the command's key and passes it to `Handle()`. With read protection Off, the default, that balance is a snapshot loaded before `Handle()` runs, so it doesn't stop two concurrent withdrawals from both passing. With `<CratisReadProtection>On</CratisReadProtection>` in the project, the same parameter is folded fresh from the event log and guards the append:
+`WithdrawFunds` can also decide from a read model instead of an aggregate. Arc resolves the balance by the command's key and passes it to `Handle()`. With read protection Off, the default before Arc 23, that balance is a snapshot loaded before `Handle()` runs, so it doesn't stop two concurrent withdrawals from both passing. With `<CratisReadProtection>On</CratisReadProtection>` in the project, the same parameter is folded fresh from the event log and guards the append:
 
 <Tabs syncKey="language">
 <TabItem label="C#">
@@ -1131,7 +1132,7 @@ public record WithdrawFunds(@CommandKey AccountId accountId, Amount amount) {
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early source preview whose packages aren't on npm yet:
+From Arc for TypeScript, published on npm with fewer features than Arc for .NET:
 
 ```typescript
 @command()
@@ -1153,12 +1154,12 @@ export class WithdrawFunds {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
 
-A [`CommandValidator<T>`](https://www.cratis.io/arc/backend/csharp/chronicle/validation/) can take the read model Chronicle projected for the command's key and reject the command before `Handle()` runs. With Arc's read protection On, that read model is folded fresh from the event log and guards the command's append for the event types it folds on that key. With read protection Off, the default, how fresh it is depends on what backs it, materialized or passive, and the rule that must hold needs a constraint or a guarded read. Read protection is part of Arc for .NET.
+A [`CommandValidator<T>`](https://www.cratis.io/arc/backend/csharp/chronicle/validation/) can take the read model Chronicle projected for the command's key and reject the command before `Handle()` runs. With Arc's read protection On, that read model is folded fresh from the event log and guards the command's append for the event types it folds on that key. With read protection Off, the default before Arc 23, how fresh it is depends on what backs it, materialized or passive, and the rule that must hold needs a constraint or a guarded read. Read protection is part of Arc for .NET.
 
 ## Aggregates up close
 

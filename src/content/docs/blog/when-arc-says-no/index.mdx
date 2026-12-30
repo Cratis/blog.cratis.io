@@ -42,15 +42,15 @@ Neither one is retried for you. Arc and Chronicle don't re-run the command. A `4
 [Part 2](/the-read-model-said-yes/) showed the common one. Two members borrow the last copy, and the second commit is refused:
 
 ```text
-BookStock 'isbn-1' changed after BorrowBook read it. Nothing from this command was written; submit it again.
+BookStock changed after BorrowBook read it. Nothing from this command was written; submit it again.
 ```
 
-The validation result carries the reason `concurrencyViolation`, the detail `ReadChanged`, and a state object naming the model and the key, `{"readModel":"BookStock","key":"isbn-1"}`. It has no `members`. It isn't about any field of the command, and nothing the user typed was wrong.
+The validation result carries the reason `concurrencyViolation`, the detail `ReadChanged`, and a state object naming the model, `{"readModel":"BookStock"}`. It has no `members`. It isn't about any field of the command, and nothing the user typed was wrong.
 
 The second `400` comes from the read, not the commit:
 
 ```text
-BookStock 'isbn-1' could not be read completely. Nothing was written; submit it again.
+BookStock could not be read completely. Nothing was written; submit it again.
 ```
 
 That's `ReadIncomplete`. Before each attempt at a guarded read, Chronicle notes the position of the log and of the last event of the model's types for that key, and then folds. If the fold doesn't reach that last event, it tries again. It makes up to three attempts in total, and if the last one still falls short, the read fails and the command stops. Events that arrive during the fold are a different case: they make Chronicle fold again too, but the last attempt returns a guarded read, and a conflict shows up at commit as `ReadChanged`. A `ReadIncomplete` result has the reason `concurrencyViolation` too, with the detail `ReadIncomplete` and no state. Submitting again is safe for the same reason as with `ReadChanged`: the next request reads fresh state and runs every rule again.
@@ -59,7 +59,7 @@ You get one result per guarded read that changed. A command whose validator read
 
 The message doesn't name the event that caused the conflict. Chronicle doesn't report it yet.
 
-Commands that opted in on their own with `[ProtectedDecision]`, outside `On`, word it differently and carry no detail: `BookStock 'isbn-1' changed after it was read. Read it again and resubmit.` Branch on the reason, not on the text.
+Commands that opted in on their own with `[ProtectedDecision]`, outside `On`, word it differently and carry no detail. Branch on the reason, not on the text.
 
 ## Handling it in the UI
 
@@ -222,7 +222,7 @@ The reason is a sentence for a reviewer, and it goes to telemetry. Don't use the
 
 ## A yes that should have been a no
 
-Everything so far is about `On`. Under `Off`, the default, there are two ways a command approves something it should refuse, and neither one shows up as an error.
+Everything so far is about `On`. Under `Off`, the default before Arc 23, there are two ways a command approves something it should refuse, and neither one shows up as an error.
 
 The first is the snapshot read from [Part 2](/the-read-model-said-yes/). The validator checks `Available > 0` against a value that's already stale, the rule passes, and the commit doesn't check the read.
 

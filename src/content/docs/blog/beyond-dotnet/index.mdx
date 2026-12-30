@@ -6,8 +6,9 @@ series:
 seoTitle: "Event sourcing beyond .NET: Kotlin, Java, TypeScript, Elixir"
 description: "Event sourcing beyond .NET: Chronicle clients for Kotlin, Java, TypeScript and Elixir, Arc on Spring Boot and Node.js, and the defaults that differ."
 date: 2026-09-30T09:12:00Z
+lastUpdated: 2026-10-15
 authors: sindre
-excerpt: "Chronicle has clients for .NET, Kotlin and Java, TypeScript and Elixir, and Arc has servers on ASP.NET Core, Spring Boot and, as a source preview, Node.js. What each one gives you today, which registry it comes from, and the defaults that still differ from .NET."
+excerpt: "The Chronicle clients covered here are .NET, Kotlin and Java, TypeScript and Elixir, and Arc has servers on ASP.NET Core, Spring Boot and, with fewer features than on .NET, Node.js. What each one gives you today, which registry it comes from, and the defaults that still differ from .NET."
 tags:
   - arc
   - chronicle
@@ -20,13 +21,13 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 *[Cratis: from script to stage, and the long run](/from-the-edge-to-the-event-log/) · Part 12 of 26*
 
-Chronicle has clients for .NET, Kotlin and Java, TypeScript and Elixir, and all of them append to the same kernel through the same contract. Only one of them checks concurrency on an append unless you ask it to. The .NET client reads the tail of the event source and sends the sequence number it expects, so an append that lands between that read and its write fails. The Kotlin and Java client appends with no concurrency scope, and the TypeScript and Elixir clients send no check at all.
+This post covers the Chronicle clients for .NET, Kotlin and Java, TypeScript and Elixir, and all four append to the same kernel through the same contract. Only one of them checks concurrency on an append unless you ask it to. The .NET client reads the tail of the event source and sends the sequence number it expects, so an append that lands between that read and its write fails. The Kotlin and Java client appends with no concurrency scope, and the TypeScript and Elixir clients send no check at all.
 
 That's one line in a table of differences, and it matters the day a second team picks a second language. The author feature is written in C#, and nothing in its uniqueness rule needs C#. A JVM or Node team can build the same feature on Cratis, once they know what exists for their language and where it departs from the .NET path.
 
 ## One contract, several ecosystems
 
-Not every team is on .NET, and not every service in one system should have to be. Arc's [HTTP contract](https://www.cratis.io/arc/http-contract/) is shared across three server implementations, and each generates TypeScript proxies for the frontend, though each has gaps of its own.
+Not every team is on .NET, and not every service in one system should have to be. Arc's [HTTP contract](https://www.cratis.io/arc/http-contract/) is shared across the three server implementations this post covers, and each generates TypeScript proxies for the frontend, though each has gaps of its own.
 
 On the JVM, [Arc for Kotlin](https://www.cratis.io/arc/backend/kotlin/) is a Spring Boot implementation for Kotlin and Java, published to Maven Central. The same command and its event, in each language:
 
@@ -120,14 +121,14 @@ export class CreateTask {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
 
 The command returns the event, and Arc's Chronicle integration, which the sample uses, appends it to the event source named by `@CommandKey`. Arc for Kotlin also has validation, authorization, tenancy, observable queries and in-process command scenarios. It isn't at parity with .NET. Command operations and aggregates aren't in it, and it runs only on Spring Boot.
 
-The Node.js command is a decorated class, as in the source-only Tasks sample described in [*Arc for TypeScript, from source*](/beyond-dotnet/#arc-for-typescript-from-source):
+The Node.js command is a decorated class, as in the Tasks sample described in [*Arc for TypeScript, from source*](/beyond-dotnet/#arc-for-typescript-from-source):
 
 ```typescript
 @command()
@@ -144,7 +145,7 @@ export class RegisterTask {
 
 Chronicle has its own set of [clients](https://www.cratis.io/chronicle-clients/): a first-class .NET SDK, and clients for TypeScript, Kotlin/Java (JVM) and Elixir, over whichever storage provider each deployment chooses. Services in one system can use different clients against the same kernel. The clients aren't interchangeable, though. The default concurrency check, `ExpectingNoMatchingEvent`, decision reads and some erasure options differ, and [where the clients differ](https://www.cratis.io/chronicle/clients/where-the-clients-differ/) lists the gaps. [Event sourcing in any language](https://blog.cratis.io/event-sourcing-in-any-language/) explains the shared contract underneath.
 
-![A diagram titled One contract, several ecosystems. On the left, three server boxes: Arc on ASP.NET Core, Arc on Spring Boot, and Arc on Node.js with Express, Fastify and Hono. All three connect to one central box, the Arc HTTP contract, which connects to Generated TypeScript proxies and then React and Components on the right. Below, in a frame labeled Chronicle, a Chronicle kernel box sits beside four client chips: .NET, TypeScript, Kotlin and Java, and Elixir.](./one-contract-many-ecosystems.png)
+![A diagram titled One contract, several ecosystems. On the left, three server boxes: Arc on ASP.NET Core, Arc on Spring Boot, and Arc on Node.js with Express, Fastify and Hono. All three connect to one central box, the Arc HTTP contract, which connects to Generated TypeScript proxies and then React and Components on the right. Below, in a frame labeled Chronicle, a Chronicle kernel box sits beside chips for the four clients covered here: .NET, TypeScript, Kotlin and Java, and Elixir.](./one-contract-many-ecosystems.png)
 
 *The contract is shared; each implementation states its own gaps.*
 
@@ -225,7 +226,7 @@ export class TaskView {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -315,7 +316,7 @@ The client needs Elixir 1.18 or later and a kernel with contracts 19.19 or later
 
 ## Arc for TypeScript, from source
 
-[Arc for TypeScript](https://www.cratis.io/arc/backend/typescript/getting-started/) is an early source preview of a TypeScript command and query server on Node.js. Its packages aren't on npm, its version starts with 0, and its APIs can change. You run it from a clone, for example with `yarn workspace @cratis/arc.core.sample.tasks start`. Next to the `RegisterTask` command above, the Tasks sample has a live query:
+[Arc for TypeScript](https://www.cratis.io/arc/backend/typescript/getting-started/) is a TypeScript command and query server on Node.js, with fewer features than Arc for .NET. Its packages are on npm, for example `npm install @cratis/arc.core`, and its APIs can change. The samples run from a clone, for example with `yarn workspace @cratis/arc.core.sample.tasks start`. Next to the `RegisterTask` command above, the Tasks sample has a live query:
 
 ```typescript
 @readModel()
@@ -343,7 +344,7 @@ These are the [differences between the clients](https://www.cratis.io/chronicle/
 | Concurrency on append, by default | Reads the tail, sends the expected sequence number | `ConcurrencyScope.none` | No check | No check |
 | Expect no matching event | `ExpectingNoMatchingEvent` | `withExpectsNoMatchingEvent()` | `EventSequenceNumber.beforeFirst` as the scope's sequence number | `ConcurrencyScope.expecting_no_matching_event/1` |
 | What an append returns | `AppendResult` | `AppendResult` | `AppendResult` | `:ok` or an error tuple, and a result from `append_with_result` |
-| Subject for personal data | Resolves `[Subject]` | The event source id | The event source id | Resolves the `subject:` option of the event type |
+| Subject for personal data | Resolves `[Subject]` | The event source id | Resolves `@subject()` | Resolves the `subject:` option of the event type |
 | `AllowNewEncryptionKeyFor` | Yes | No | Yes | Yes |
 | Reactors and replay | `[OnceOnly]`, `[Replay]` | `@OnceOnly`, `@Replay` | `@onceOnly()`, `@replay()` | `once_only:`, `handle_replay/2` |
 | Delivery identity for reactors | `ReactorDelivery.Id` | Build your own key | Build your own key | `delivery_id` in the event context |
@@ -503,11 +504,11 @@ end
 </TabItem>
 </Tabs>
 
-An append that depends on an earlier read needs an explicit scope on every client. The .NET default only catches an append that lands between its own read of the tail and its write, and the first append into an empty scope isn't checked unless you opt in. Outside .NET, an append without a scope isn't checked at all. The subject row matters for [personal data](https://www.cratis.io/chronicle/concepts/subject/): outside .NET and Elixir, pass the subject explicitly whenever it isn't the event source, and in Elixir name the field that holds it with `subject:` on the event type. [*Personal data in an event log*](/personal-data-in-an-event-log/) explains what the subject decides. A reactor that needs a stable key for its side effects has one on .NET and in Elixir, and elsewhere you build it from the event store, the namespace, the sequence, the reactor and the position, as [*Reacting to facts*](/reacting-to-facts/) describes. Seeding behaves differently per client as well, in what it targets and how it handles duplicates.
+An append that depends on an earlier read needs an explicit scope on every client. The .NET default only catches an append that lands between its own read of the tail and its write, and the first append into an empty scope isn't checked unless you opt in. Outside .NET, an append without a scope isn't checked at all. The subject row matters for [personal data](https://www.cratis.io/chronicle/concepts/subject/): on Kotlin and Java, pass the subject explicitly whenever it isn't the event source, and in Elixir name the field that holds it with `subject:` on the event type. [*Personal data in an event log*](/personal-data-in-an-event-log/) explains what the subject decides. A reactor that needs a stable key for its side effects has one on .NET and in Elixir, and elsewhere you build it from the event store, the namespace, the sequence, the reactor and the position, as [*Reacting to facts*](/reacting-to-facts/) describes. Seeding behaves differently per client as well, in what it targets and how it handles duplicates.
 
-![A diagram titled The same fact in four languages, four cards in a two-by-two grid: C#, Kotlin, TypeScript and Elixir. Each card shows the event-type declaration: [EventType] on a record AuthorRegistered in C#, @EventType on a data class TaskCreated in Kotlin, @eventType() on a class OrderPlaced in TypeScript, and use Chronicle.Events.EventType with the label defstruct with typed defaults in Elixir. Under each card a chip names the default concurrency on append: optimistic tail check for C#, none for Kotlin, TypeScript and Elixir. A band along the bottom reads: Concurrency on append, by default.](./same-fact-four-languages.png)
+![A diagram titled The same fact in four languages, showing the four clients covered here as cards in a two-by-two grid: C#, Kotlin, TypeScript and Elixir. Each card shows the event-type declaration: [EventType] on a record AuthorRegistered in C#, @EventType on a data class TaskCreated in Kotlin, @eventType() on a class OrderPlaced in TypeScript, and use Chronicle.Events.EventType with the label defstruct with typed defaults in Elixir. Under each card a chip names the default concurrency on append: optimistic tail check for C#, none for Kotlin, TypeScript and Elixir. A band along the bottom reads: Concurrency on append, by default.](./same-fact-four-languages.png)
 
-*One kernel contract, four client defaults.*
+*One kernel contract, and the defaults of the four clients covered here.*
 
 ## Storage is the server's choice
 
@@ -517,9 +518,9 @@ The client chooses the read-model sink, not the server's provider. Every client 
 
 On .NET, Arc's queries can read from MongoDB, or from a relational database through EF Core. Arc's guide to adding event sourcing follows the MongoDB branch, where a Chronicle projection fills the collection an unchanged query already reads, and doesn't cover projecting into the EF Core branch's tables.
 
-![A diagram titled One kernel, four clients. Four client boxes, each with its registry, connect to a Chronicle kernel box: .NET from NuGet, Kotlin and Java as io.cratis:chronicle on Maven Central, TypeScript as @cratis/chronicle on npm, and Elixir as cratis_chronicle on Hex. The kernel box lists observers, constraints and storage, with a gRPC :35000 port chip. An arrow from the kernel leads to a storage box, marked as a server setting, which lists MongoDB as the default, PostgreSQL, SQL Server and SQLite. A band along the bottom reads: One contract. The client APIs are not interchangeable.](./one-kernel-four-clients.png)
+![A diagram titled One kernel, four clients. Boxes for the four clients covered here, each with its registry, connect to a Chronicle kernel box: .NET from NuGet, Kotlin and Java as io.cratis:chronicle on Maven Central, TypeScript as @cratis/chronicle on npm, and Elixir as cratis_chronicle on Hex. The kernel box lists observers, constraints and storage, with a gRPC :35000 port chip. An arrow from the kernel leads to a storage box, marked as a server setting, which lists MongoDB as the default, PostgreSQL, SQL Server and SQLite. A band along the bottom reads: One contract. The client APIs are not interchangeable.](./one-kernel-four-clients.png)
 
-*Four clients, one kernel, storage chosen by the server.*
+*The four clients covered here, one kernel, storage chosen by the server.*
 
 ## Starting on the JVM
 

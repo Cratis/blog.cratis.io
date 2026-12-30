@@ -1,0 +1,86 @@
+---
+// The About page at /about/ — answer-first, visible text only. Like /topics/
+// it lives outside starlight-blog's /blog prefix, so it is served as built.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+---
+
+<StarlightPage
+    frontmatter={{
+        title: 'About the Cratis Blog',
+        description:
+            'The Cratis Blog is the engineering blog of Cratis, a small company behind the open-source Cratis platform for event sourcing and CQRS on .NET.',
+        pagefind: false,
+        prev: false,
+        next: false,
+    }}
+>
+    <div class="cratis-landing cratis-about-page not-content">
+        <header class="cratis-hero">
+            <h1>About the Cratis Blog</h1>
+        </header>
+        <article class="cratis-about">
+            <section>
+                <h2>What is the Cratis Blog?</h2>
+                <p>
+                    The Cratis Blog is the team's engineering blog. Cratis is a small company that builds and maintains the
+                    open-source Cratis platform for accountable, long-lived .NET business systems. Cratis is an open-source (MIT)
+                    event sourcing and CQRS platform for .NET, built around the Cratis Chronicle event-sourcing database.
+                </p>
+            </section>
+            <section>
+                <h2>Who writes it?</h2>
+                <p>
+                    The Cratis team. Each post carries the byline of the person who wrote it.
+                </p>
+            </section>
+            <section>
+                <h2>Is Cratis open source?</h2>
+                <p>
+                    Yes. The Cratis platform is released under the MIT license, and its source is on
+                    <a href="https://github.com/Cratis" rel="noopener">GitHub</a>.
+                </p>
+            </section>
+            <section>
+                <h2>Where is the documentation?</h2>
+                <p>
+                    The guides and reference for Chronicle and the rest of the Cratis platform are at
+                    <a href="https://www.cratis.io" rel="noopener">www.cratis.io</a>. This blog is for essays and engineering notes.
+                </p>
+            </section>
+            <section>
+                <h2>How do I follow the blog?</h2>
+                <p>
+                    Subscribe to the <a href="/rss.xml">RSS feed</a>, or read more about the company at
+                    <a href="https://cratis.no" rel="noopener">cratis.no</a>.
+                </p>
+            </section>
+        </article>
+    </div>
+</StarlightPage>
+
+<style>
+    :global(.content-panel:first-of-type) {
+        display: none;
+    }
+
+    :global(.content-panel:nth-of-type(2)) {
+        border-top: none;
+    }
+
+    .cratis-about {
+        max-width: 42rem;
+        margin: 1.5rem auto 0;
+    }
+
+    .cratis-about h2 {
+        margin: 2rem 0 0.5rem;
+        font-size: var(--sl-text-xl);
+        letter-spacing: -0.01em;
+    }
+
+    .cratis-about p {
+        margin: 0;
+        line-height: 1.7;
+        color: var(--sl-color-gray-2);
+    }
+</style>

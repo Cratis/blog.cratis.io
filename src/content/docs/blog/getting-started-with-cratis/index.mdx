@@ -131,12 +131,20 @@ SomeModule/SomeFeature/
 </TabItem>
 <TabItem label="TypeScript">
 
-No TypeScript template: `--language` takes `csharp`, `kotlin` or `java`.
+The TypeScript template's sample is a different feature, under `Features/Authors/` and `Authors/`:
+
+```text
+Features/Authors/
+├── Listing/
+├── Registration/
+├── AuthorId.ts
+└── AuthorName.ts
+```
 
 </TabItem>
 <TabItem label="Elixir">
 
-No Elixir template: `--language` takes `csharp`, `kotlin` or `java`.
+No Elixir template: `--language` takes `csharp`, `kotlin`, `java` or `typescript`.
 
 </TabItem>
 </Tabs>
@@ -189,7 +197,7 @@ public record Register(@CommandKey SomeId id, SomeName name) {
 </TabItem>
 <TabItem label="TypeScript">
 
-There is no TypeScript template. This is the equivalent command in the source-only Arc for TypeScript preview, not generated template output.
+The TypeScript template's sample is a different feature. This is the equivalent command in Arc for TypeScript, not generated template output.
 
 ```typescript
 @command()
@@ -209,7 +217,7 @@ export class Register {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -220,7 +228,7 @@ For the author feature, `Register` becomes `RegisterAuthor`, `SomeName` becomes 
 
 ## `cratis new`: the same templates from the CLI
 
-[`cratis new`](https://www.cratis.io/cli/new/) creates the same full-stack skeleton from the [Cratis templates](https://www.cratis.io/templates/), in C# or on Spring Boot with Kotlin or Java, for the database you pick, with proxy generation configured:
+[`cratis new`](https://www.cratis.io/cli/new/) creates the same full-stack skeleton from the [Cratis templates](https://www.cratis.io/templates/), in C#, in TypeScript on Node.js, or on Spring Boot with Kotlin or Java, for the database you pick (MongoDB only for TypeScript), with proxy generation configured:
 
 ```bash
 cratis new
@@ -230,7 +238,7 @@ cratis new cratis --language csharp -n MyStore -o MyStore
 
 The first line starts a wizard that asks for the project, the language and the database. The second lists what's available, and the third scaffolds directly. The CLI carries its own template engine, which reads the format `dotnet new` uses, so scaffolding doesn't need a .NET SDK installed. Building the generated C# still does, and the CLI restores packages only when it finds a build toolchain.
 
-A few differences from `dotnet new` matter on the first run. `--language` (`csharp`, `kotlin` or `java`) is required when you scaffold directly. `-o` is the output directory here, while everywhere else in the CLI it selects the output format. `--allow-scripts` defaults to `no`, so pass `yes` to get the frontend install. An unknown option is an error that names the valid set, `--dry-run` reports what it would create and writes nothing, and `--force` lets it write into a folder that isn't empty. `--database` takes `mongodb`, `postgresql`, `mssql` or `sqlite`.
+A few differences from `dotnet new` matter on the first run. `--language` (`csharp`, `kotlin`, `java` or `typescript`) is required when you scaffold directly. `-o` is the output directory here, while everywhere else in the CLI it selects the output format. `--allow-scripts` defaults to `no`, so pass `yes` to get the frontend install. An unknown option is an error that names the valid set, `--dry-run` reports what it would create and writes nothing, and `--force` lets it write into a folder that isn't empty. `--database` takes `mongodb`, `postgresql`, `mssql` or `sqlite`.
 
 When it's done, `cratis new` synchronizes the project's AI configuration, the same work `cratis ai update` does. Every template ships a `.cratis/ai.json` that selects the Cratis AI profiles, languages and assistant integrations, so after `dotnet new` you run `cratis ai update` yourself, and after `cratis new` there's nothing left to run. [*AI across the Cratis stack*](/ai-across-the-cratis-stack/) goes into what that installs, and [*The Cratis CLI, from diagnose to llm-context*](/the-cratis-cli/) covers the rest of the CLI.
 
@@ -330,7 +338,7 @@ public record AuthorRegistered(@Unique(id = "UniqueAuthorName") AuthorName name)
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early source preview whose packages aren't on npm yet:
+From Arc for TypeScript, published on npm with fewer features than Arc for .NET:
 
 ```typescript
 // Authors/Registration/Registration.ts
@@ -355,7 +363,7 @@ export class AuthorRegistered {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -587,7 +595,7 @@ The whole life cycle, by the moment you're in:
 
 Ante, in the Build it row, is the separate invitation and onboarding lobby for users who have signed in but belong to no tenant yet, from [*Tenancy and identity end to end*](/tenancy-and-identity-end-to-end/).
 
-Not everything in that table is at the same stage. Stage, Scene and Prologue are experimental, and so are Narrator and Prompter, which answers questions about the docs in Discord, so their syntax and behavior can still change. Arc for TypeScript is an early preview, available as source only. The Cratis AI corpus and its hooks are in preview. [Cratis Studio](https://cratis.studio) is live and in beta. [Cratis Direct](https://cratis.direct) is a control plane for agentic engineering. We run our own engineering on it today. For everyone else it's coming soon at cratis.direct.
+Not everything in that table is at the same stage. Stage, Scene and Prologue are experimental, and so are Narrator and Prompter, which answers questions about the docs in Discord, so their syntax and behavior can still change. Arc for TypeScript is published on npm with fewer features than Arc for .NET. Its Chronicle integration is experimental. The Cratis AI corpus and its hooks are in preview. [Cratis Studio](https://cratis.studio) is live and in beta. [Cratis Direct](https://cratis.direct) is a control plane for agentic engineering. We run our own engineering on it today. For everyone else it's coming soon at cratis.direct.
 
 Starting fresh, scaffold with `cratis new` or `dotnet new cratis`, then follow [Build a full app](https://www.cratis.io/build-a-full-app/).
 

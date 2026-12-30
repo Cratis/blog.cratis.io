@@ -106,10 +106,10 @@ guard account: types=[MoneyWithdrawn], sourceType=BankAccount, streamType=Transa
 Compared to the book's guard, three dimensions are added: the event source type, the stream type and the stream id. A `MoneyWithdrawn` for this account that arrives in `2026-10` after the read conflicts. The command comes back with the same `400` as in Part 2, reason `concurrencyViolation`, detail `ReadChanged`, and nothing from it is written:
 
 ```text
-MonthlyWithdrawals 'account-1' changed after Withdraw read it. Nothing from this command was written; submit it again.
+MonthlyWithdrawals changed after Withdraw read it. Nothing from this command was written; submit it again.
 ```
 
-The message names the model and the account, not the month. A `MoneyWithdrawn` for this account in `2026-11` doesn't conflict, and the command commits.
+The message names the model and the command, not the account or the month. A `MoneyWithdrawn` for this account in `2026-11` doesn't conflict, and the command commits.
 
 ![A diagram titled One month, one guard. At the top, a card labeled Guard for MonthlyWithdrawals account-1 reads MoneyWithdrawn in Transactions 2026-10, after the position taken before the read. Below, three events each point to a result. MoneyWithdrawn arriving in 2026-10: conflict, nothing written. MoneyWithdrawn arriving in 2026-11: no conflict, another month. MoneyWithdrawn in 2026-10 written without the source type: not seen, neither folded nor guarded. A band reads Only the month the command is routed to.](./one-month-one-guard.png)
 

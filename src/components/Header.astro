@@ -1,6 +1,6 @@
 ---
 // Override of Starlight's <Header> with an editorial blog masthead: logo,
-// a couple of text links (Blog, cratis.io), and the social icons + theme
+// a couple of text links (Blog, Topics, About, cratis.io), and the social icons + theme
 // switch. No search, no docs affordances — this is a magazine header.
 import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
@@ -14,6 +14,7 @@ import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
     <nav class="cratis-header-nav" aria-label="Main">
         <a href="/">Blog</a>
         <a href="/topics/">Topics</a>
+        <a href="/about/">About</a>
         <a href="https://www.cratis.io" rel="noopener">cratis.io</a>
     </nav>
     <div class="cratis-header-end print:hidden">

@@ -101,7 +101,7 @@ None of this is new. [*Rules that hold when you write*](/rules-that-hold-when-yo
 
 ## Turning the read into a guard
 
-Arc has a mode for this, called read protection. It's `Off` by default, and under `Off` an injected read model is a plain read, as above. The next major version of Arc turns it `On` by default, and you'll still be able to turn it off for one command with `[ReadProtection(ReadProtectionMode.Off)]` or for one read with `[Unprotected("why")]` ([Cratis/Arc#3255](https://github.com/Cratis/Arc/issues/3255)). Set it to `On` in the project that contains your commands, or in a `Directory.Build.props` that covers several:
+Arc has a mode for this, called read protection. From Arc 23 it's `On` by default; under `Off`, the earlier default, an injected read model is a plain read, as above. You can still turn it off for one command with `[ReadProtection(ReadProtectionMode.Off)]` or for one read with `[Unprotected("why")]` ([Cratis/Arc#3255](https://github.com/Cratis/Arc/issues/3255)). To declare it `On`, set it in the project that contains your commands, or in a `Directory.Build.props` that covers several:
 
 ```xml
 <PropertyGroup>
@@ -163,10 +163,10 @@ Read protection is part of Arc for .NET.
 
 ## What the caller sees
 
-The refused command returns a `400`. Its validation result has the reason `concurrencyViolation` (`ValidationResultReason.ConcurrencyViolation` in .NET), the detail `ReadChanged`, a state object with the model and the key (`{"readModel":"BookStock","key":"isbn-1"}`), and this message:
+The refused command returns a `400`. Its validation result has the reason `concurrencyViolation` (`ValidationResultReason.ConcurrencyViolation` in .NET), the detail `ReadChanged`, a state object naming the model (`{"readModel":"BookStock"}`), and this message:
 
 ```text
-BookStock 'isbn-1' changed after BorrowBook read it. Nothing from this command was written; submit it again.
+BookStock changed after BorrowBook read it. Nothing from this command was written; submit it again.
 ```
 
 Arc and Chronicle don't re-run the command. The read itself makes up to three attempts at the fold, but once the validator and `Handle()` have decided, a conflict ends the command. The state the decision rested on has changed, and deciding again from new state is the caller's call: read again, show the user, and submit again if it still makes sense. Resubmitting blindly in a loop would undo the point of the guard. The message doesn't say which event caused the conflict.

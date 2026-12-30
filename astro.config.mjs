@@ -115,7 +115,9 @@ export default defineConfig({
                     navigation: 'none',
                     // The landing lists every post as a card, so keep the
                     // built-in index on a single page (no /blog/2 pagination).
-                    postCount: 100,
+                    // Infinity, not a number: past that number a /blog/2 page
+                    // would repeat every card, because the landing renders all posts.
+                    postCount: Infinity,
                 }),
             ],
         }),

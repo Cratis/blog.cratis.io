@@ -21,7 +21,7 @@ tags:
 
 ## Why On is not a flag you flip
 
-Read protection is `Off` by default today. The next major version of Arc makes `On` the default ([Cratis/Arc#3255](https://github.com/Cratis/Arc/issues/3255)), so an explicit `<CratisReadProtection>` setting also keeps the mode from changing under you when you upgrade. There are three reasons not to jump straight to `On` in existing code:
+From Arc 23, read protection is `On` by default ([Cratis/Arc#3255](https://github.com/Cratis/Arc/issues/3255)), so set `<CratisReadProtection>` explicitly to keep the mode from changing under you when you upgrade an existing application. There are three reasons not to jump straight to `On` in existing code:
 
 - A protected command fails closed. It refuses a read it can't guard, an immediate append and a read outside a parameter. Commands that work today would start returning `500`s.
 - Moving a read from `Handle()` into a parameter or a validator changes where a rule lives and what it decides from. That's a code change per command, not a setting.
@@ -33,7 +33,7 @@ So Arc has a third mode between the two.
 
 | Step | Mode | What you do | What callers see |
 | --- | --- | --- | --- |
-| 1 | `Off` | Update the packages | Nothing changes |
+| 1 | `Off` | Set the mode to `Off`, then update the packages | Read protection stays off |
 | 2 | `Measure` | Set the mode, run the application and its tests | Nothing changes. Arc records what `On` would do |
 | 3 | `Measure` | Read the report. Fix each refused read and immediate append, or mark a read advisory | The fixes are ordinary code changes |
 | 4 | `On`, one project at a time | Switch the project and run its tests | Reads are guarded, reads Arc can't guard fail the command, and validation errors block whatever severity the caller allows |
@@ -336,7 +336,7 @@ Measure reports `mode_lowered` for those commands too. The cap lowers the guard,
 - **An incident after switching to `On`:** set `ReadProtection:MaximumMode` to `Measure` or `Off`, fix the code, and remove the cap.
 :::
 
-Arc's [Adopting read protection](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/adopting/) has the full category list and the refusal reasons, and [Pitfalls](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/pitfalls/) covers what still fails silently once a project is `On`. [Why protection is opt-in](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/#why-protection-is-opt-in) gives the reasons `Off` is the default.
+Arc's [Adopting read protection](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/adopting/) has the full category list and the refusal reasons, and [Pitfalls](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/pitfalls/) covers what still fails silently once a project is `On`. [Why protection is opt-in](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/#why-protection-is-opt-in) gives the reasons an existing application shouldn't switch all at once.
 
 The next part steps back from read protection. Not every rule needs a guarded read: uniqueness is a constraint, rich behaviour is an aggregate, and some rules are cheaper to repair than to guard.
 

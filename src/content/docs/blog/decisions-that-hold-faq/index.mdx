@@ -53,9 +53,9 @@ Arc's [Choosing how a command's rule holds](https://www.cratis.io/arc/backend/cs
 
 ### Does a validator that reads a read model make my rule hold?
 
-Under `Off`, the default, no. The validator gets a snapshot, a materialized model can lag behind the log as well, and nothing ties the commit to what the validator saw. Under `On`, yes, within the guard: the read is folded fresh from the event log, and the commit is refused if an event of the model's types arrives for that key after the position Chronicle noted before the fold. It can't make a value unique across keys, and it doesn't see what's listed under [what a guard doesn't cover](#what-does-a-guard-not-cover). See [Part 2](/the-read-model-said-yes/) and Arc's [Getting started](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/getting-started/).
+Under `Off`, the default before Arc 23, no. The validator gets a snapshot, a materialized model can lag behind the log as well, and nothing ties the commit to what the validator saw. Under `On`, yes, within the guard: the read is folded fresh from the event log, and the commit is refused if an event of the model's types arrives for that key after the position Chronicle noted before the fold. It can't make a value unique across keys, and it doesn't see what's listed under [what a guard doesn't cover](#what-does-a-guard-not-cover). See [Part 2](/the-read-model-said-yes/) and Arc's [Getting started](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/getting-started/).
 
-### How do I turn it on, and why isn't it on by default?
+### How do I turn it on, and is it on by default?
 
 One property in the project that contains the commands, or in a `Directory.Build.props` that covers several:
 
@@ -65,7 +65,7 @@ One property in the project that contains the commands, or in a `Directory.Build
 </PropertyGroup>
 ```
 
-It's compiled into the assembly, and any value other than `Off`, `Measure` or `On` fails the build. `[ReadProtection(ReadProtectionMode.On)]` turns on one command. New applications from the Cratis templates have `On` already. Arc's own default is `Off`, because a protected command fails closed: commands that read through `IReadModels` or append as a side effect would start failing. The next major version of Arc makes `On` the default ([Cratis/Arc#3255](https://github.com/Cratis/Arc/issues/3255)). You can then turn it off for one command with `[ReadProtection(ReadProtectionMode.Off)]` or `[Unprotected("why")]`, for one read with `[Unprotected("why")]`, and for a project with `<CratisReadProtection>Off</CratisReadProtection>`. See [Part 2](/the-read-model-said-yes/) and [Part 6](/turning-read-protection-on/).
+It's compiled into the assembly, and any value other than `Off`, `Measure` or `On` fails the build. `[ReadProtection(ReadProtectionMode.On)]` turns on one command. New applications from the Cratis templates have `On` already. From Arc 23, Arc's own default is `On` ([Cratis/Arc#3255](https://github.com/Cratis/Arc/issues/3255)). A protected command fails closed, so in an application that already runs, commands that read through `IReadModels` or append as a side effect would start failing. You can turn it off for one command with `[ReadProtection(ReadProtectionMode.Off)]` or `[Unprotected("why")]`, for one read with `[Unprotected("why")]`, and for a project with `<CratisReadProtection>Off</CratisReadProtection>`. See [Part 2](/the-read-model-said-yes/) and [Part 6](/turning-read-protection-on/).
 
 ### Do I still need `[ProtectedDecision]` and `DecisionRead<T>`?
 
@@ -100,7 +100,7 @@ No. `Measure` returns what `Off` returns, with the same status codes, and report
 
 ### Does Arc retry a command that conflicted?
 
-No. Arc and Chronicle do not re-run the command. A lost race returns a `400` with the reason `concurrencyViolation`, the detail `ReadChanged` and a state of `{ readModel, key }`, and nothing from the command is written. The fold makes up to three attempts while it reads, before your code decides; after that, a conflict ends the command. The caller reads again and decides again. Resubmitting the same decision in a loop would undo the point of the guard. The message doesn't name the event that conflicted. See [Part 2](/the-read-model-said-yes/) and [Part 5](/when-arc-says-no/).
+No. Arc and Chronicle do not re-run the command. A lost race returns a `400` with the reason `concurrencyViolation`, the detail `ReadChanged` and a state of `{ readModel }`, and nothing from the command is written. The fold makes up to three attempts while it reads, before your code decides; after that, a conflict ends the command. The caller reads again and decides again. Resubmitting the same decision in a loop would undo the point of the guard. The message doesn't name the event that conflicted. See [Part 2](/the-read-model-said-yes/) and [Part 5](/when-arc-says-no/).
 
 ### What should a UI do with `ReadChanged` and `ReadIncomplete`?
 
@@ -144,7 +144,7 @@ The guard is wider than the read you were thinking of. Reads of one event source
 
 ### Can I use this from Kotlin, Java, TypeScript or Elixir?
 
-Arc's read protection, command scenarios and analyzers are part of Arc for .NET. Chronicle's decision reads, the mechanism underneath, are in the .NET and Elixir clients. Constraints and concurrency scopes are in all five Chronicle clients, and the kernel checks a constraint on every append, whichever client sent it. See [Part 7](/not-every-rule-needs-a-guarded-read/) and [Part 8](/decision-reads-without-arc/).
+Arc's read protection, command scenarios and analyzers are part of Arc for .NET. Chronicle's decision reads, the mechanism underneath, are in the .NET, TypeScript, Elixir and Go clients. Constraints and concurrency scopes are in all the Chronicle clients, and the kernel checks a constraint on every append, whichever client sent it. See [Part 7](/not-every-rule-needs-a-guarded-read/) and [Part 8](/decision-reads-without-arc/).
 
 ### Can I get the same guard without Arc?
 

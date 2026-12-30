@@ -441,12 +441,47 @@ Java does not support decision reads yet.
 </TabItem>
 <TabItem label="TypeScript">
 
-TypeScript does not support decision reads yet.
+Arc for TypeScript has no `[ProtectedDecision]`. With the Chronicle TypeScript client, a decision read guards the append:
+
+```typescript
+import { DecisionRead, eventType, fromEvent, IEventStore } from '@cratis/chronicle';
+
+@eventType()
+class DetachedDecisionOrderPlaced {
+    placed = true;
+}
+
+@fromEvent(DetachedDecisionOrderPlaced)
+class DetachedDecisionOrderEligibility {
+    id = '';
+    placed = false;
+}
+
+async function placeOrderFromDetachedRead(store: IEventStore, orderId: string,
+    canPlace: (read: DecisionRead<DetachedDecisionOrderEligibility>) => boolean) {
+    const decisions = store.decisionReads;
+    if (!decisions) throw new Error('Decision reads are unavailable');
+
+    const read = await decisions.getDetached(DetachedDecisionOrderEligibility, orderId);
+    // The policy can inspect read.exists, including the absent case.
+    if (!canPlace(read)) return { status: 'denied' } as const;
+
+    const result = await decisions.appendMany(store.eventLog, [
+        { eventSourceId: orderId, event: new DetachedDecisionOrderPlaced() }
+    ], [read]);
+    if (result.conflicts.length) {
+        // Read and decide again before trying another append.
+        return { status: 'conflict', conflicts: result.conflicts } as const;
+    }
+    if (!result.isSuccess) return { status: 'failed', result } as const;
+    return { status: 'placed' } as const;
+}
+```
 
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist. With the Chronicle Elixir client, `Chronicle.decide/2` runs the read and the guarded append in one unit of work:
+Arc for Elixir is a preview, available on Hex. With the Chronicle Elixir client, `Chronicle.decide/2` runs the read and the guarded append in one unit of work:
 
 ```elixir
 Chronicle.decide(fn _unit_of_work ->
@@ -465,7 +500,7 @@ If two members race for the last copy, the second one gets a validation result w
 
 #### Read protection: the same guard, without the ceremony
 
-Arc 22.106 added a second way to get the same guard, and for most commands it's the one I'd reach for first. With read protection switched on, a read model you take as a parameter of a command or its validator is read the way a decision read is: fresh, with the log position noted first. If anything it read changed before the commit, nothing is written and the caller gets a 400 with the same `concurrencyViolation`, the detail `ReadChanged`, and a message saying which read model changed: "BookStock 'isbn-1' changed after BorrowBook read it. Nothing from this command was written; submit it again." It needs Chronicle 19.71 or later, and it's off by default, so nothing changes until you ask. New applications from the Cratis templates start with it `On`. You turn it on for the whole assembly with `<CratisReadProtection>On</CratisReadProtection>`, or for one command with `[ReadProtection(ReadProtectionMode.On)]`. There's a `Measure` mode that changes no behavior and reports what `On` would guard or refuse, which is how I'd adopt it in an existing application.
+Arc 22.106 added a second way to get the same guard, and for most commands it's the one I'd reach for first. With read protection switched on, a read model you take as a parameter of a command or its validator is read the way a decision read is: fresh, with the log position noted first. If anything it read changed before the commit, nothing is written and the caller gets a 400 with the same `concurrencyViolation`, the detail `ReadChanged`, and a message naming the read model that changed and the command that read it: "BookStock changed after BorrowBook read it. Nothing from this command was written; submit it again." It needs Chronicle 19.71 or later, and from Arc 23 it's on by default; before that it was off until you asked. New applications from the Cratis templates start with it `On`. You turn it on for the whole assembly with `<CratisReadProtection>On</CratisReadProtection>`, or for one command with `[ReadProtection(ReadProtectionMode.On)]`. There's a `Measure` mode that changes no behavior and reports what `On` would guard or refuse, which is how I'd adopt it in an existing application.
 
 The practical difference is where the rule lives. With a protected decision it's in `Handle()`. With read protection the rule can sit in an ordinary `CommandValidator<T>`, the read model arrives as a constructor parameter, and `Handle()` only says what happens:
 
@@ -601,16 +636,16 @@ class CreateUserCommandValidator extends CommandValidator<ICreateUserCommand> {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir doesn't exist.
+Arc for Elixir is a preview, available on Hex. Use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
 
-A validator can take a read model as a constructor dependency, and it'll run. Whether it guards anything depends on the mode. Under read protection `On` it does, as above. Under the default `Off`, and under `Measure`, it doesn't, and outside `On` a `[ProtectedDecision]` command only accepts validators with a single parameterless constructor, refusing the rest when the command runs. So the split is clean for a protected decision: the validator says whether the input is well formed, `Provide()` fetches data, and `Handle()` decides, returning events or a `Result<TEvent, ValidationResult>` that declines whatever severity the caller allows. With read protection you can instead put the state-dependent rule in the validator. The Arc page on [validators and consistency](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/validators/) has the full table.
+A validator can take a read model as a constructor dependency, and it'll run. Whether it guards anything depends on the mode. Under read protection `On` it does, as above. Under `Off`, the default before Arc 23, and under `Measure`, it doesn't, and outside `On` a `[ProtectedDecision]` command only accepts validators with a single parameterless constructor, refusing the rest when the command runs. So the split is clean for a protected decision: the validator says whether the input is well formed, `Provide()` fetches data, and `Handle()` decides, returning events or a `Result<TEvent, ValidationResult>` that declines whatever severity the caller allows. With read protection you can instead put the state-dependent rule in the validator. The Arc page on [validators and consistency](https://www.cratis.io/arc/backend/csharp/chronicle/consistency/validators/) has the full table.
 
 ### Aggregates are one owner with its own state
 
-I haven't forgotten aggregate roots. Arc has them, for .NET only, and the docs treat them as a legitimate choice for rich behavior: many rules over one lifecycle, where "withdraw 200" has to be checked against this account's own history. An aggregate root rehydrates from its entity's events, applies new facts under its own rules, and commits them as one unit.
+I haven't forgotten aggregate roots. Arc has them, in .NET and experimentally in TypeScript, and the docs treat them as a legitimate choice for rich behavior: many rules over one lifecycle, where "withdraw 200" has to be checked against this account's own history. An aggregate root rehydrates from its entity's events, applies new facts under its own rules, and commits them as one unit.
 
 ```csharp
 using Cratis.Arc.Chronicle.Aggregates;
@@ -686,13 +721,13 @@ The three capabilities don't arrive at the same time in every language. This is 
 | Concurrency scopes | Yes | Yes | Yes | Yes |
 | Default append check | Optimistic tail read | None | None | None |
 | Event source definitions | Yes | Yes | Yes | Yes |
-| Decision reads | Yes | No | No | Yes |
-| Closing-stream constraint | Yes | No | No | Yes |
-| Read protection (`[ReadProtection]`, Arc 22.106) | Arc for .NET | No | No | No Arc |
-| `[ProtectedDecision]`, aggregate roots | Arc for .NET | No | No | No Arc |
-| Command validators | `CommandValidator<T>`, `ConceptValidator<T>` | `CommandValidator`, `ConceptValidator` | Arc's frontend core only | No Arc |
+| Decision reads | Yes | No | Yes | Yes |
+| Closing-stream constraint | Yes | No | Yes | Yes |
+| Read protection (`[ReadProtection]`, Arc 22.106) | Arc for .NET | No | No | No |
+| `[ProtectedDecision]`, aggregate roots | Arc for .NET | No | Aggregate roots only, experimental | No |
+| Command validators | `CommandValidator<T>`, `ConceptValidator<T>` | `CommandValidator`, `ConceptValidator` | `CommandValidator`, `ConceptValidator` | `validate/2` on the command |
 
-If you're not on .NET, the practical advice is the same one the docs give: use constraints for uniqueness, pass an explicit scope built from a position you captured before you read, and keep rules that need a decision read in a .NET service for now. Plainly: the clients aren't interchangeable, and the decision capabilities haven't reached all of them yet.
+If you're not on .NET, the practical advice is the same one the docs give: use constraints for uniqueness, pass an explicit scope built from a position you captured before you read, and on Kotlin or Java keep rules that need a decision read in a .NET service for now. Plainly: the clients aren't interchangeable, and the decision capabilities haven't reached all of them yet.
 
 ## What to do on Monday
 
