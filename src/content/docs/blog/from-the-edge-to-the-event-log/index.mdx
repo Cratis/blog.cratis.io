@@ -251,7 +251,7 @@ export class RegisterAuthor {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -538,7 +538,7 @@ describe('when deciding to register an author', () => {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -557,7 +557,7 @@ The C# specs can all be written with [Cratis Specifications](https://www.cratis.
 
 The author feature is in C#, but neither half of Cratis is limited to .NET or to one database.
 
-On the application side, Arc's [HTTP contract](https://www.cratis.io/arc/http-contract/) has three server implementations. Arc runs on ASP.NET Core in C#. [Arc for Kotlin](https://www.cratis.io/arc/backend/kotlin/) is a Spring Boot implementation for Kotlin and Java, published to Maven Central. [Arc for TypeScript](https://github.com/Cratis/Arc.TypeScript) is an early preview of a TypeScript command and query server on Node.js, published on npm. Each generates TypeScript proxies for the frontend, and each has gaps of its own. In C#, Arc's queries can read from MongoDB or, through its [Entity Framework Core integration](https://www.cratis.io/arc/backend/csharp/entity-framework/), from a relational database. The Chronicle path in this post uses MongoDB.
+On the application side, this post covers three server implementations of Arc's [HTTP contract](https://www.cratis.io/arc/http-contract/). Arc runs on ASP.NET Core in C#. [Arc for Kotlin](https://www.cratis.io/arc/backend/kotlin/) is a Spring Boot implementation for Kotlin and Java, published to Maven Central. [Arc for TypeScript](https://github.com/Cratis/Arc.TypeScript) is a TypeScript command and query server on Node.js, published on npm with fewer features than Arc for .NET. Each generates TypeScript proxies for the frontend, and each has gaps of its own. In C#, Arc's queries can read from MongoDB or, through its [Entity Framework Core integration](https://www.cratis.io/arc/backend/csharp/entity-framework/), from a relational database. The Chronicle path in this post uses MongoDB.
 
 On the event side, Chronicle has a first-class .NET SDK and [clients](https://www.cratis.io/chronicle-clients/) for TypeScript, Kotlin/Java (JVM) and Elixir, and each deployment picks a storage provider: MongoDB (the default), PostgreSQL, SQL Server or SQLite. Services in one system can use different clients against the same kernel. The clients aren't interchangeable, and [they differ](https://www.cratis.io/chronicle/clients/where-the-clients-differ/) in places such as the default concurrency check.
 
@@ -689,9 +689,9 @@ Each product ships on its own, with its own package, releases, license and suppo
 - **Live and in beta:** [Cratis Studio](https://cratis.studio). Open signup is coming soon at cratis.studio, with a 14-day free trial. Some of its features are still preview or experimental, and its AI features stay off until your organization configures a model provider.
 - **Running our own engineering today, coming soon for others:** [Cratis Direct](https://cratis.direct). Access opens in stages at cratis.direct, the login admits only accounts we've enabled, and it works only with GitHub.
 - **Experimental:** Stage, Scene and Prologue, including Prologue inside Cratis Studio, and Narrator and Prompter. Syntax and behavior can still change.
-- **Early preview, published on npm:** Arc for TypeScript, whose Chronicle integration is experimental.
+- **Published on npm, with fewer features than Arc for .NET:** Arc for TypeScript, whose Chronicle integration is experimental.
 - **Preview:** the Cratis AI corpus and its hooks.
-- **.NET only today:** Arc read protection. Arc aggregates are in .NET and, experimentally, in Arc for TypeScript. Chronicle's decision reads are in the .NET, TypeScript and Elixir clients.
+- **.NET only today:** Arc read protection. Arc aggregates are in .NET and, experimentally, in Arc for TypeScript. Chronicle's decision reads are in the .NET, TypeScript, Elixir and Go clients.
 
 For the company side of Cratis, who we are and how we work with teams, see [cratis.no](https://cratis.no).
 

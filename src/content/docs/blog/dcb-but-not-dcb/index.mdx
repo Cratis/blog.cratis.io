@@ -481,7 +481,7 @@ async function placeOrderFromDetachedRead(store: IEventStore, orderId: string,
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview. With the Chronicle Elixir client, `Chronicle.decide/2` runs the read and the guarded append in one unit of work:
+Arc for Elixir is a preview, available on Hex. With the Chronicle Elixir client, `Chronicle.decide/2` runs the read and the guarded append in one unit of work:
 
 ```elixir
 Chronicle.decide(fn _unit_of_work ->
@@ -500,7 +500,7 @@ If two members race for the last copy, the second one gets a validation result w
 
 #### Read protection: the same guard, without the ceremony
 
-Arc 22.106 added a second way to get the same guard, and for most commands it's the one I'd reach for first. With read protection switched on, a read model you take as a parameter of a command or its validator is read the way a decision read is: fresh, with the log position noted first. If anything it read changed before the commit, nothing is written and the caller gets a 400 with the same `concurrencyViolation`, the detail `ReadChanged`, and a message saying which read model changed: "BookStock changed after BorrowBook read it. Nothing from this command was written; submit it again." It needs Chronicle 19.71 or later, and from Arc 23 it's on by default; before that it was off until you asked. New applications from the Cratis templates start with it `On`. You turn it on for the whole assembly with `<CratisReadProtection>On</CratisReadProtection>`, or for one command with `[ReadProtection(ReadProtectionMode.On)]`. There's a `Measure` mode that changes no behavior and reports what `On` would guard or refuse, which is how I'd adopt it in an existing application.
+Arc 22.106 added a second way to get the same guard, and for most commands it's the one I'd reach for first. With read protection switched on, a read model you take as a parameter of a command or its validator is read the way a decision read is: fresh, with the log position noted first. If anything it read changed before the commit, nothing is written and the caller gets a 400 with the same `concurrencyViolation`, the detail `ReadChanged`, and a message naming the read model that changed and the command that read it: "BookStock changed after BorrowBook read it. Nothing from this command was written; submit it again." It needs Chronicle 19.71 or later, and from Arc 23 it's on by default; before that it was off until you asked. New applications from the Cratis templates start with it `On`. You turn it on for the whole assembly with `<CratisReadProtection>On</CratisReadProtection>`, or for one command with `[ReadProtection(ReadProtectionMode.On)]`. There's a `Measure` mode that changes no behavior and reports what `On` would guard or refuse, which is how I'd adopt it in an existing application.
 
 The practical difference is where the rule lives. With a protected decision it's in `Handle()`. With read protection the rule can sit in an ordinary `CommandValidator<T>`, the read model arrives as a constructor parameter, and `Handle()` only says what happens:
 
@@ -636,7 +636,7 @@ class CreateUserCommandValidator extends CommandValidator<ICreateUserCommand> {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview. Use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex. Use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>

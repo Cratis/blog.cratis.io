@@ -113,7 +113,7 @@ public final class AuthorNameValidator implements ConceptValidator<AuthorName> {
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early preview published on npm:
+From Arc for TypeScript, published on npm with fewer features than Arc for .NET:
 
 ```typescript
 @pii()
@@ -134,7 +134,7 @@ export class AuthorNameValidator extends ConceptValidator<AuthorName> {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview, so this tab has no Arc validator. The Chronicle Elixir client declares the concept:
+Arc for Elixir is a preview, available on Hex. This tab has no Arc validator. The Chronicle Elixir client declares the concept:
 
 ```elixir
 defmodule MyApp.AuthorName do
@@ -270,7 +270,7 @@ export class AssessLoan {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -387,7 +387,7 @@ export class RegisterAuthor {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview, so this tab has no Arc command. The Chronicle Elixir client declares the event and its constraint:
+Arc for Elixir is a preview, available on Hex. This tab has no Arc command. The Chronicle Elixir client declares the event and its constraint:
 
 ```elixir
 defmodule MyApp.Events.AuthorRegistered do
@@ -406,7 +406,7 @@ The constraints you declare come in two kinds, a unique property and one event o
 
 The kernel's own message names the event type and the member and leaves the value out, because a value worth keeping unique usually identifies someone. The .NET, Kotlin, Java and TypeScript clients replace it with the declared message, and fill `{PropertyName}` and `{PropertyValue}` from the violation's details. The Elixir client replaces it too, with a `message:` string or a `{Module, :function}` callback that reads the violation's details, and returns the violations inside `{:error, {:constraint_violations, violations}}`.
 
-Two more checks need nothing on the event. An append into an event stream that's been [closed](https://www.cratis.io/chronicle/closing-streams/) fails with a `StreamClosed` violation, and closing a stream is a call in every client. An append that carries a concurrency scope fails when matching events were appended after the read it was decided on, and by default the first append into a scope isn't checked at all.
+Two more checks need nothing on the event. An append into an event stream that's been [closed](https://www.cratis.io/chronicle/closing-streams/) fails with a `StreamClosed` violation, and clients that support closing a stream do it with one call. An append that carries a concurrency scope fails when matching events were appended after the read it was decided on, and by default the first append into a scope isn't checked at all.
 
 ## Back to the field
 

@@ -379,7 +379,7 @@ A violation comes back as a failed append. The result names the constraint and c
 
 ## When one event isn't enough
 
-Uniqueness is the easy invariant. "A member can have at most three books on loan" spans many events, and there you have choices. Chronicle [supports decisions scoped this way](https://www.cratis.io/chronicle/dynamic-consistency-boundary/), what the community calls a [dynamic consistency boundary](https://dcb.events/), through constraints, concurrency scopes and, in the .NET, TypeScript and Elixir clients, decision reads.
+Uniqueness is the easy invariant. "A member can have at most three books on loan" spans many events, and there you have choices. Chronicle [supports decisions scoped this way](https://www.cratis.io/chronicle/dynamic-consistency-boundary/), what the community calls a [dynamic consistency boundary](https://dcb.events/), through constraints, concurrency scopes and, in the .NET, TypeScript, Elixir and Go clients, decision reads.
 
 **Concurrency scopes** make an append fail if matching events were appended since you read. By default, the first append into a scope isn't checked unless you opt in, per append with `ExpectingNoMatchingEvent()` in .NET (the JVM and TypeScript clients have an equivalent), or with the `CheckFirstAppendIntoAScope` setting. The Elixir client asks for it per scope with `ConcurrencyScope.expecting_no_matching_event/1`, or for every first append that has no explicit scope, through the client's `concurrency: [default: :optimistic, check_first_append: true]` option. The [concurrency docs](https://www.cratis.io/chronicle/events/concurrency/) have the details.
 
@@ -534,7 +534,7 @@ Arc for TypeScript has an experimental [aggregate root](https://www.cratis.io/ar
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -860,9 +860,9 @@ The admitted shape is narrower than "keyed by the event source". It has to be a 
 
 Each attempt costs two tail calls, a fresh projection session and a fold over the key's entire history, and a read can take up to three attempts. The first read per model type adds two calls that list definitions. The longer the history, the more a read costs.
 
-Decision reads need kernel 19.0.0 or newer and exist in the .NET, TypeScript and Elixir clients. A strict unit-of-work lifecycle is opt-in through `UnitOfWorkLifecyclePolicy.Strict` and becomes the default in the next major release. In ASP.NET Core the middleware normally completes the unit after the response has been written, so a conflict is reported too late to change that response. An action can ask for an early commit through `IUnitOfWorkCompletionFeature`.
+Decision reads need kernel 19.0.0 or newer and exist in the .NET, TypeScript and Elixir clients. The Go client has them too, and needs kernel 19.254.0 or newer. A strict unit-of-work lifecycle is opt-in through `UnitOfWorkLifecyclePolicy.Strict` and becomes the default in the next major release. In ASP.NET Core the middleware normally completes the unit after the response has been written, so a conflict is reported too late to change that response. An action can ask for an early commit through `IUnitOfWorkCompletionFeature`.
 
-The guard covers the event-log tail for that event source. Revisions, redactions, migration replacements, other sequences, external data and definition changes aren't guarded, and the guard assumes a single, ordered writer to the event log. In [dynamic consistency boundary](https://dcb.events/) terms, decision reads are the concrete .NET, TypeScript and Elixir API for reading what you decide on and guarding the write with it, next to the constraints, scopes and metadata tags that [Chronicle's DCB support](https://www.cratis.io/chronicle/dynamic-consistency-boundary/) already rests on.
+The guard covers the event-log tail for that event source. Revisions, redactions, migration replacements, other sequences, external data and definition changes aren't guarded, and the guard assumes a single, ordered writer to the event log. In [dynamic consistency boundary](https://dcb.events/) terms, decision reads are the concrete .NET, TypeScript, Elixir and Go API for reading what you decide on and guarding the write with it, next to the constraints, scopes and metadata tags that [Chronicle's DCB support](https://www.cratis.io/chronicle/dynamic-consistency-boundary/) already rests on.
 
 ## How an Arc command carries them
 
@@ -929,7 +929,7 @@ public record TransferFunds(AccountId fromAccountId, AccountId toAccountId, Amou
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early preview published on npm. A value set on an entry wins over the decorators:
+From Arc for TypeScript, published on npm with fewer features than Arc for .NET. A value set on an entry wins over the decorators:
 
 ```typescript
 @command()
@@ -952,7 +952,7 @@ export class TransferFunds {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview. With the Chronicle Elixir client, one call appends both events:
+Arc for Elixir is a preview, available on Hex. With the Chronicle Elixir client, one call appends both events:
 
 ```elixir
 defmodule MyApp.TransferService do
@@ -1028,7 +1028,7 @@ public record OpenAccount(@CommandKey AccountId accountId, AccountName name, Amo
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early preview published on npm:
+From Arc for TypeScript, published on npm with fewer features than Arc for .NET:
 
 ```typescript
 @command()
@@ -1048,7 +1048,7 @@ export class OpenAccount {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview. With the Chronicle Elixir client, the scope travels on the event:
+Arc for Elixir is a preview, available on Hex. With the Chronicle Elixir client, the scope travels on the event:
 
 ```elixir
 defmodule MyApp.OpenAccount do
@@ -1132,7 +1132,7 @@ public record WithdrawFunds(@CommandKey AccountId accountId, Amount amount) {
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early preview published on npm:
+From Arc for TypeScript, published on npm with fewer features than Arc for .NET:
 
 ```typescript
 @command()
@@ -1154,7 +1154,7 @@ export class WithdrawFunds {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>

@@ -197,7 +197,7 @@ public record Register(@CommandKey SomeId id, SomeName name) {
 </TabItem>
 <TabItem label="TypeScript">
 
-The TypeScript template's sample is a different feature. This is the equivalent command in the Arc for TypeScript preview, not generated template output.
+The TypeScript template's sample is a different feature. This is the equivalent command in Arc for TypeScript, not generated template output.
 
 ```typescript
 @command()
@@ -217,7 +217,7 @@ export class Register {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -338,7 +338,7 @@ public record AuthorRegistered(@Unique(id = "UniqueAuthorName") AuthorName name)
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early preview published on npm:
+From Arc for TypeScript, published on npm with fewer features than Arc for .NET:
 
 ```typescript
 // Authors/Registration/Registration.ts
@@ -363,7 +363,7 @@ export class AuthorRegistered {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -595,7 +595,7 @@ The whole life cycle, by the moment you're in:
 
 Ante, in the Build it row, is the separate invitation and onboarding lobby for users who have signed in but belong to no tenant yet, from [*Tenancy and identity end to end*](/tenancy-and-identity-end-to-end/).
 
-Not everything in that table is at the same stage. Stage, Scene and Prologue are experimental, and so are Narrator and Prompter, which answers questions about the docs in Discord, so their syntax and behavior can still change. Arc for TypeScript is an early preview, published on npm. The Cratis AI corpus and its hooks are in preview. [Cratis Studio](https://cratis.studio) is live and in beta. [Cratis Direct](https://cratis.direct) is a control plane for agentic engineering. We run our own engineering on it today. For everyone else it's coming soon at cratis.direct.
+Not everything in that table is at the same stage. Stage, Scene and Prologue are experimental, and so are Narrator and Prompter, which answers questions about the docs in Discord, so their syntax and behavior can still change. Arc for TypeScript is published on npm with fewer features than Arc for .NET. Its Chronicle integration is experimental. The Cratis AI corpus and its hooks are in preview. [Cratis Studio](https://cratis.studio) is live and in beta. [Cratis Direct](https://cratis.direct) is a control plane for agentic engineering. We run our own engineering on it today. For everyone else it's coming soon at cratis.direct.
 
 Starting fresh, scaffold with `cratis new` or `dotnet new cratis`, then follow [Build a full app](https://www.cratis.io/build-a-full-app/).
 

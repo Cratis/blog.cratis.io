@@ -8,7 +8,7 @@ description: "Event sourcing beyond .NET: Chronicle clients for Kotlin, Java, Ty
 date: 2026-09-30T09:12:00Z
 lastUpdated: 2026-10-15
 authors: sindre
-excerpt: "Chronicle has clients for .NET, Kotlin and Java, TypeScript and Elixir, and Arc has servers on ASP.NET Core, Spring Boot and, as an early preview, Node.js. What each one gives you today, which registry it comes from, and the defaults that still differ from .NET."
+excerpt: "Chronicle has clients for .NET, Kotlin and Java, TypeScript and Elixir, and Arc has servers on ASP.NET Core, Spring Boot and, with fewer features than on .NET, Node.js. What each one gives you today, which registry it comes from, and the defaults that still differ from .NET."
 tags:
   - arc
   - chronicle
@@ -27,7 +27,7 @@ That's one line in a table of differences, and it matters the day a second team 
 
 ## One contract, several ecosystems
 
-Not every team is on .NET, and not every service in one system should have to be. Arc's [HTTP contract](https://www.cratis.io/arc/http-contract/) is shared across three server implementations, and each generates TypeScript proxies for the frontend, though each has gaps of its own.
+Not every team is on .NET, and not every service in one system should have to be. Arc's [HTTP contract](https://www.cratis.io/arc/http-contract/) is shared across the three server implementations this post covers, and each generates TypeScript proxies for the frontend, though each has gaps of its own.
 
 On the JVM, [Arc for Kotlin](https://www.cratis.io/arc/backend/kotlin/) is a Spring Boot implementation for Kotlin and Java, published to Maven Central. The same command and its event, in each language:
 
@@ -121,7 +121,7 @@ export class CreateTask {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -226,7 +226,7 @@ export class TaskView {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -316,7 +316,7 @@ The client needs Elixir 1.18 or later and a kernel with contracts 19.19 or later
 
 ## Arc for TypeScript, from source
 
-[Arc for TypeScript](https://www.cratis.io/arc/backend/typescript/getting-started/) is an early preview of a TypeScript command and query server on Node.js. Its packages are on npm, for example `npm install @cratis/arc.core`, and its APIs can change. The samples run from a clone, for example with `yarn workspace @cratis/arc.core.sample.tasks start`. Next to the `RegisterTask` command above, the Tasks sample has a live query:
+[Arc for TypeScript](https://www.cratis.io/arc/backend/typescript/getting-started/) is a TypeScript command and query server on Node.js, with fewer features than Arc for .NET. Its packages are on npm, for example `npm install @cratis/arc.core`, and its APIs can change. The samples run from a clone, for example with `yarn workspace @cratis/arc.core.sample.tasks start`. Next to the `RegisterTask` command above, the Tasks sample has a live query:
 
 ```typescript
 @readModel()

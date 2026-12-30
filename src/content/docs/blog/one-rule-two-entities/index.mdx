@@ -109,13 +109,13 @@ That is notation, not output: one line per guard, with the key, the event types 
 
 *Each read guards its own key. Both guards are checked with the one append.*
 
-Back to the two tabs. Both requests read `MemberLoans` with `Active = 2`, and both pass the validator. The first to commit appends `BookBorrowed` to its book and `LoanTaken` to member 1. The second commit carries a guard on member 1 that says "no `LoanTaken` or `LoanReturned` after the position I read", and the first request just broke it. The kernel rejects the second append, and its book keeps its copy. The caller gets a `400` with the reason `concurrencyViolation`, the detail `ReadChanged`, and a message that names the model and key that moved:
+Back to the two tabs. Both requests read `MemberLoans` with `Active = 2`, and both pass the validator. The first to commit appends `BookBorrowed` to its book and `LoanTaken` to member 1. The second commit carries a guard on member 1 that says "no `LoanTaken` or `LoanReturned` after the position I read", and the first request just broke it. The kernel rejects the second append, and its book keeps its copy. The caller gets a `400` with the reason `concurrencyViolation`, the detail `ReadChanged`, and a message that names the model that moved and the command that read it, but not the key:
 
 ```text
 MemberLoans changed after BorrowBook read it. Nothing from this command was written; submit it again.
 ```
 
-If instead another member took the last copy of the same book, the book's guard is the one that fires, and the message says `BookStock changed after BorrowBook read it.` with the same ending. The validation result's state carries `readModel`, so a client can tell which side changed without parsing the text. Arc and Chronicle do not re-run the command. The caller reads again, and if it submits again, the validator sees three loans and refuses with "The member has reached the loan limit.", an ordinary rule failure.
+If instead another member took the last copy of the same book, the book's guard is the one that fires, and the message says `BookStock changed after BorrowBook read it.` with the same ending. The validation result's state carries only `readModel`, so a client can tell which side changed without parsing the text. Arc and Chronicle do not re-run the command. The caller reads again, and if it submits again, the validator sees three loans and refuses with "The member has reached the loan limit.", an ordinary rule failure.
 
 Events that don't touch either guard leave the command alone. Another member's borrow of a different book, or an event on member 1 that `MemberLoans` doesn't fold, lets both events commit as usual. Member 1 borrowing a different book does conflict: that borrow appends `LoanTaken` to member 1.
 

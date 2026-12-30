@@ -104,7 +104,7 @@ describe('when deciding to register an author', () => {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -207,7 +207,7 @@ class AssessLoanTest {
 </TabItem>
 <TabItem label="TypeScript">
 
-From Arc for TypeScript, an early preview published on npm:
+From Arc for TypeScript, published on npm with fewer features than Arc for .NET:
 
 ```typescript
 @command()
@@ -241,7 +241,7 @@ describe('when assessing a loan', () => {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
@@ -424,14 +424,14 @@ describe('when registering author', () => {
 </TabItem>
 <TabItem label="Elixir">
 
-Arc for Elixir is a source preview; use the Chronicle Elixir client directly.
+Arc for Elixir is a preview, available on Hex; use the Chronicle Elixir client directly.
 
 </TabItem>
 </Tabs>
 
 It runs Arc's [command pipeline](https://www.cratis.io/arc/backend/csharp/commands/command-pipeline/) and an in-memory Chronicle event log in one process, without a Chronicle server, and checks the decision and the recorded fact. HTTP routing, the auth middleware, a real read-model store and redelivery need a different kind of test. In .NET, [Specifications](https://www.cratis.io/specifications/) supplies the given/when/then base on xUnit or NUnit. Synopsis can turn recognized specification shapes into navigable HTML documentation, though it doesn't run them.
 
-In .NET, [`CommandScenario<TCommand>`](https://www.cratis.io/arc/backend/csharp/testing/command-scenario/) runs authorization, the validators, `Provide()` and `Handle()`, and builds the command result, which is the path a request takes once routing has found the command. [`QueryScenario<TReadModel>`](https://www.cratis.io/arc/backend/csharp/testing/query-scenario/) does the same for a static query on a read model. With `Cratis.Arc.Chronicle.Testing` referenced, a command scenario gains `Given`, `EventLog` and `AppendedEvents`, and that's where `ShouldHaveAppendedEvent` comes from. Arc for Kotlin and Java have a `CommandScenario` and a `QueryScenario` in `io.cratis:arc-testing`, and the preview of Arc for TypeScript has a `CommandScenario`.
+In .NET, [`CommandScenario<TCommand>`](https://www.cratis.io/arc/backend/csharp/testing/command-scenario/) runs authorization, the validators, `Provide()` and `Handle()`, and builds the command result, which is the path a request takes once routing has found the command. [`QueryScenario<TReadModel>`](https://www.cratis.io/arc/backend/csharp/testing/query-scenario/) does the same for a static query on a read model. With `Cratis.Arc.Chronicle.Testing` referenced, a command scenario gains `Given`, `EventLog` and `AppendedEvents`, and that's where `ShouldHaveAppendedEvent` comes from. Arc for Kotlin and Java have a `CommandScenario` and a `QueryScenario` in `io.cratis:arc-testing`, and Arc for TypeScript has a `CommandScenario`.
 
 A direct spec and a scenario spec answer different questions about the same command. The direct one says the decision is right for the inputs you chose. The scenario says the command still reaches that decision when authorization, validation and `Provide()` run in front of it, and that the event it returned was appended.
 
@@ -767,7 +767,7 @@ The generated proxies aren't something to test. They're output, and a change in 
 
 The convention Cratis recommends for application frontends mirrors the backend. Specs use Vitest, Sinon and Chai's `should`, and files follow `for_<Subject>/when_<context>/and_<extra>.ts`. View models are plain classes you can construct without React, pure helpers get tested first, and there are no snapshots.
 
-Test generated validation for the forms that depend on it, especially the omissions and dropped conditions in [*Validation all the way down*](/validation-all-the-way-down/). On the server side of TypeScript, Arc for TypeScript has a testing package, `@cratis/arc.testing`, and like the rest of Arc for TypeScript it's an early preview.
+Test generated validation for the forms that depend on it, especially the omissions and dropped conditions in [*Validation all the way down*](/validation-all-the-way-down/). On the server side of TypeScript, Arc for TypeScript has a testing package, `@cratis/arc.testing`, and like the rest of Arc for TypeScript it's published on npm with fewer features than Arc for .NET.
 
 ## Specs that read as sentences
 
