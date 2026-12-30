@@ -28,7 +28,7 @@ Both approaches fail for the same underlying reason: they treat personal data as
 
 The first half of the mechanism is an adornment. Marking a value `[PII]` — a C# attribute, equally a Kotlin/Java annotation, TypeScript decorator, or Elixir macro — tells Chronicle that the value holds personally identifiable information. When an event carrying that value is appended, the kernel encrypts the value before it reaches storage. When a projection or observer later reads the event, the value is decrypted transparently. Application code sees plaintext; the event log holds ciphertext.
 
-You can mark a single event property. Here it is, the same mechanism, in every client Chronicle ships:
+You can mark a single event property. Here it is, the same mechanism, in the .NET, Kotlin, Java, TypeScript and Elixir clients:
 
 <Tabs syncKey="language">
 <TabItem label="C#">
